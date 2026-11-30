@@ -16,7 +16,7 @@ from src.data_sources import (
     source_id,
 )
 from src.db.bootstrap import bootstrap
-from src.db.repo import clear_cache
+from src.db.repo import SheetsBusyError, clear_cache, is_rate_limit
 
 WIDGET_KEY = "source_pick_widget"
 ERROR_KEY = "source_switch_error"
@@ -36,10 +36,15 @@ def _switch(alias: str) -> bool:
         set_active_source(previous)
         if pending is not None:
             st.session_state["pending_plan"] = pending
-        clear_cache()
-        st.session_state[ERROR_KEY] = type(exc).__name__
+        clear_cache(source_id(alias))
+        st.session_state[ERROR_KEY] = (
+            "Google Sheets is rate-limiting requests. Wait about a minute and try again."
+            if isinstance(exc, SheetsBusyError) or is_rate_limit(exc)
+            else type(exc).__name__
+        )
         return False
-    clear_cache()
+    # The cache is keyed by spreadsheet ID, so the previous sheet's reads stay
+    # isolated. Keep the fresh bootstrap snapshot instead of re-reading it.
     st.session_state.pop(ERROR_KEY, None)
     st.toast(f"Switched to {alias}.", icon="✅")
     return True

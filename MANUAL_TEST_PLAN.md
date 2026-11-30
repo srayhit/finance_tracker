@@ -83,7 +83,7 @@ Create this data during the pass. Amounts are in rupees; the app stores integer 
 | CP1 | Card payment | **₹3,000.00** from Everyday → Regalia, Net banking |
 | R1 | Reconcile | Salary actual balance **₹1,38,000.00**, reason `Bank charge`, note `Annual fee`, confirmation ticked |
 | T2 | Transfer | **₹25,000.00** Salary → Broker, Net banking |
-| SB1 | Stock buy | `NIFTYBEES`, Equity, new holding, symbol `NIFTYBEES`, quantity **10**, unit price **₹200.00**, fees **₹20.00**, paid from Broker |
+| SB1 | Stock buy | `NIFTYBEES`, Equity, new holding, symbol `NIFTYBEES`, quantity **10**, price per unit **₹200.00**, fees **₹20.00**, paid from Broker |
 | V1 | Valuation | NIFTYBEES price **₹220.00** per unit, date today |
 | SS1 | Stock sell | NIFTYBEES quantity **4**, total proceeds **₹1,000.00**, fees **₹10.00**, received in Broker |
 | SS2 | Stock sell | NIFTYBEES quantity **6**, total proceeds **₹1,500.00**, fees **₹0.00**, received in Broker |
@@ -163,7 +163,7 @@ And **Ledger** should show **15 entries**, **3 transfers**, this month in **₹5
 
 ### 3.1 Confirmation and suggestions
 
-- [ ] **New entry → Expense**. Date today, amount **1234.56**, Paid from **Salary · Savings**.
+- [ ] **New entry → Expense**. Date today, amount **1234.56**, Paid from **Salary · Savings · Bank A**.
 - [ ] Method `UPI`, description `apples, milk from blinkit`.
 - [ ] Confirm the caption says a category was suggested from the description and the Category is **Groceries**. Tags should fill with suggested chips (fruit/milk/Blinkit-style tags, plus the `UPI` method tag). Remove one chip and add it back.
 - [ ] Press **Review entry**. Confirm screen shows Date, Amount ₹1,234.56, Paid from, Method UPI, Category Groceries, Tags, Description, Private No.
@@ -181,7 +181,7 @@ And **Ledger** should show **15 entries**, **3 transfers**, this month in **₹5
 
 ### 3.3 Card expense
 
-- [ ] Expense **₹5,000.00**, Paid from **Regalia · Credit card**, method `Card`, description `laptop stand`, category Shopping.
+- [ ] Expense **₹5,000.00**, Paid from **Regalia · Credit card · Bank A**, method `Card`, description `laptop stand`, category Shopping.
 - [ ] Review shows Paid from Regalia and method Card. Confirm.
 - [ ] Accounts & cards: Regalia outstanding **₹5,000.00**, available **₹95,000.00**, `5% utilized`. No 80% warning at this level.
 
@@ -218,7 +218,7 @@ Do the private-flag, redaction and custom-category entry checks on the **Spare**
 - [ ] Salary **₹1,39,015.44**, Everyday **₹15,000.00**. Cash & bank total is unchanged at **₹1,56,015.44**.
 - [ ] Try From = To = Salary. Review errors: *From and to accounts must be different.*
 - [ ] Try the same transfer again. Review warns **Possible duplicate found** (same source, destination and amount within 1 day). Cancel.
-- [ ] Ledger: transfer appears with `To / card = Everyday · Wallet`. The Entries hint shows `1 transfers` so far.
+- [ ] Ledger: transfer appears with `To / card = Everyday · Wallet · Wallet A`. The Entries hint shows `1 transfers` so far.
 
 ---
 
@@ -251,8 +251,9 @@ Do the private-flag, redaction and custom-category entry checks on the **Spare**
 
 - [ ] Transfer **₹25,000** Salary → Broker (T2). Salary **₹1,13,000.00**, Broker **₹25,000.00**.
 - [ ] **New entry → Stock buy**. Paid from **Broker**, Holding **New holding**, Asset type **Equity**.
-- [ ] Name `NIFTYBEES`, Symbol `NIFTYBEES`, Unit `units`, Quantity **10**, Unit price **200**, Fees **20**, Notes `First lot`.
-- [ ] Review shows Gross ₹2,000, Fees ₹20, Cash out **₹2,020**, Paid from Broker. Confirm.
+- [ ] Name `NIFTYBEES`, Symbol `NIFTYBEES`, Quantity **10**, Price per unit **200**, Fees **20**, Notes `First lot`.
+- [ ] Review shows Price per unit ₹200, Gross ₹2,000, Fees ₹20, Total cost (incl. fees) **₹2,020**, Paid from Broker. Confirm.
+- [ ] Ledger Category for the stock buy is **Direct Equity**.
 - [ ] Broker becomes **₹22,980.00**. **Holdings → Investments** shows NIFTYBEES, 10 units, value ₹2,000, price ₹200/unit, unrealized **-₹20.00**. Open **Update valuation** to see the cost basis ₹2,020.
 - [ ] **Holdings → Trade history** shows one **Buy**, status Posted, net ₹2,020.
 
@@ -268,7 +269,7 @@ Do the private-flag, redaction and custom-category entry checks on the **Spare**
 - [ ] Note the Quantity sold input is capped at the held amount, so the form cannot oversell; the service also rejects quantity > held.
 - [ ] Review shows quantity 4 units, proceeds ₹1,000, fees ₹10, net received ₹990, cost basis ₹808, realized gain **+₹182.00**. Confirm.
 - [ ] Broker **₹23,970.00**. Holding: 6 units, value **₹1,320.00**, realized ₹182 in trade history.
-- [ ] Ledger has a `stock_sell` row of ₹990 (net cash), not ₹1,000.
+- [ ] Ledger has a `stock_sell` row of ₹990 (net cash), not ₹1,000, with Category **Direct Equity**.
 
 ### 8.4 Full exit
 
@@ -400,7 +401,7 @@ Open **Bills & limits → Add limit** for L1–L4.
 
 ### 14.3 Categories
 
-- [ ] **Settings → Categories**. Expenditure shows the 12 seeded categories plus `Pets` (26 total across types = 25 seeds + Pets).
+- [ ] **Settings → Categories**. Expenditure shows the 12 seeded categories plus `Pets` (28 total across types = 27 seeds + Pets).
 - [ ] Untick `Pets`. It disappears from the expense Category dropdown on New entry. Existing ledger rows still display `Pets` via the category map (inactive categories remain readable).
 - [ ] Re-tick `Pets`. Add a category `Insurance` under Expenditure; verify it appears in the dropdown.
 - [ ] Categories are per-spreadsheet reference data: switch to Spare in §16 and confirm it has its own seeded list without `Pets` or `Insurance`. Switch back and the Main list is unchanged.
@@ -414,6 +415,7 @@ Open **Bills & limits → Add limit** for L1–L4.
 - [ ] Pick an audit row and check the corresponding `Ledger` row has the same `WriteBatchID` as its Batch value. Trade batches show `Ledger+InvestmentLedger`.
 - [ ] **Refresh cached reads**: in Google Sheets, edit a harmless field, e.g. change Cash account `Notes` to `cache test`. Back in the app press **Refresh cached reads**, then open Accounts & cards → Cash → Edit details. The note updates. Restore the note and refresh once more.
   - Do this sparingly; Google Sheets read quota is small. Never edit IDs or amounts directly.
+  - Reads are cached for 60 seconds. A normal page load reuses that cache, and a batch of stale tabs is fetched in one request rather than one request per tab.
 - [ ] In the sheet, search Ledger/Assets/InvestmentLedger/RecurringRules for digit strings of 10+ characters. Only opaque IDs and integer amounts should appear; no account/card numbers.
 
 ---
@@ -451,6 +453,7 @@ Prerequisite: **Main** and **Spare** are both configured in `[spreadsheets]` (§
 
 - [ ] Stop Streamlit. Add a third alias whose ID the service account cannot open (for example a deleted sheet), restart, select it, and press **Confirm switch**.
 - [ ] The sidebar shows *Could not open that spreadsheet. Staying on the current sheet.* The current alias stays active and pages remain usable.
+- [ ] If the failure was a Sheets `429`, the caption instead says *Google Sheets is rate-limiting requests. Wait about a minute and try again.* Stay on the current sheet and retry after a minute; no rows are written to the bad sheet.
 - [ ] Remove the bad alias and restart to return to the two-sheet setup.
 
 ---
@@ -555,4 +558,6 @@ These are current behaviours found in the code, not test-script mistakes.
 11. **No delete or hand-edit UI for ledger rows.** Corrections must go through Reconcile or Reversal; this is intentional for the append-only design.
 
 12. **Bootstrap is per process and per spreadsheet.** Changing aliases, IDs or sheet tabs requires a full Streamlit restart, otherwise the cached workbook/bootstrap for the old sheet is reused.
+
+13. **Google Sheets rate limits are handled, not eliminated.** Reads are cached for 60 seconds; missing or stale tabs are fetched together in one `values:batchGet` request, and writes invalidate only the tab they touched. If Sheets still returns `429`, an idempotent read is retried once after ~1.5 seconds. If it is still rate-limited, the app shows cached data where available plus a one-line warning, and writes fail with *Google Sheets is rate-limiting writes* rather than being retried (a retry could duplicate an append). At startup the page shows *Google Sheets is rate-limiting requests. Wait about a minute, then reload.* Wait a minute; do not press refresh repeatedly. Triggering many page switches or **Refresh cached reads** clicks can still exhaust the per-minute quota.
 

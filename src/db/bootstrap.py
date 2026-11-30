@@ -17,8 +17,8 @@ import streamlit as st
 from src.data.lexicon import iter_seed_tags, load_lexicon
 from src.db.repo import (
     append_rows,
-    clear_cache,
     ensure_all_tabs,
+    read_tabs_values,
     read_values,
     set_meta,
     worksheet_exists,
@@ -76,8 +76,9 @@ def _rows_from_values(values: list[list[str]]) -> tuple[list[str], list[dict]]:
     return header, rows
 
 
-def _v2_has_data(tab: str) -> bool:
-    values = read_values(tab)
+def _v2_has_data(tab: str, values: list[list[str]] | None = None) -> bool:
+    if values is None:
+        values = read_values(tab)
     if not values or len(values) < 2:
         return False
     header = [str(cell).strip() for cell in values[0]]
@@ -194,8 +195,10 @@ def _legacy_account_rows(summary: dict, owner: str) -> list[dict]:
     return rows
 
 
-def _migrate_accounts(summary: dict, owner: str) -> None:
-    if _v2_has_data("Accounts"):
+def _migrate_accounts(
+    summary: dict, owner: str, values: list[list[str]] | None = None
+) -> None:
+    if _v2_has_data("Accounts", values):
         summary["accounts"] = "kept existing v2 rows"
         return
     rows = _legacy_account_rows(summary, owner)
@@ -203,8 +206,10 @@ def _migrate_accounts(summary: dict, owner: str) -> None:
     summary["accounts"] = f"wrote {len(rows)} migrated rows"
 
 
-def _migrate_categories(summary: dict) -> None:
-    if _v2_has_data("Categories"):
+def _migrate_categories(
+    summary: dict, values: list[list[str]] | None = None
+) -> None:
+    if _v2_has_data("Categories", values):
         ensure_category_rows(default_category_rows())
         summary["categories"] = "kept existing v2 rows; seeds ensured"
         return
@@ -248,8 +253,10 @@ def _migrate_categories(summary: dict) -> None:
     summary["categories"] = f"wrote {len(rows)} categories ({added} legacy)"
 
 
-def _seed_tags(summary: dict) -> None:
-    existing = read_values("Tags")
+def _seed_tags(
+    summary: dict, values: list[list[str]] | None = None
+) -> None:
+    existing = read_values("Tags") if values is None else values
     existing_ids: set[str] = set()
     if existing:
         header, rows = _rows_from_values(existing)
@@ -278,8 +285,10 @@ def _seed_tags(summary: dict) -> None:
     summary["tags"] = f"seeded {len(seed_rows)} tags"
 
 
-def _seed_settings(summary: dict, owner: str) -> None:
-    existing = read_values("Settings")
+def _seed_settings(
+    summary: dict, owner: str, values: list[list[str]] | None = None
+) -> None:
+    existing = read_values("Settings") if values is None else values
     existing_users: set[str] = set()
     if existing:
         header, rows = _rows_from_values(existing)
@@ -295,8 +304,10 @@ def _seed_settings(summary: dict, owner: str) -> None:
     summary["settings"] = f"seeded {len(new_rows)} owner settings"
 
 
-def _write_meta(summary: dict, owner: str) -> None:
-    values = read_values("Meta")
+def _write_meta(
+    summary: dict, owner: str, values: list[list[str]] | None = None
+) -> None:
+    values = read_values("Meta") if values is None else values
     header, rows = _rows_from_values(values)
     records = {str(r.get("Key", "")).strip(): dict(r) for r in rows if str(r.get("Key", "")).strip()}
     # The sheet has one owner now; drop the old multi-user marker.
@@ -332,26 +343,34 @@ def bootstrap_uncached(owner: str) -> dict:
 
     ensure_all_tabs()
 
+    # One batch read for every v2 tab instead of one request per tab.
+    snapshot = read_tabs_values(list(V2_SCHEMAS))
+
     # New tabs may have been created just above. Repair empty/wrong-header tabs.
     for name in V2_SCHEMAS:
         if name in {"Accounts", "Categories"}:
             continue
-        values = read_values(name)
+        values = snapshot.get(name, [])
         if not values:
             write_raw(name, [V2_SCHEMAS[name]])
+            snapshot[name] = [V2_SCHEMAS[name]]
             continue
         header = [str(cell).strip() for cell in values[0]]
-        has_data = len(values) > 1 and any(any(str(c).strip() for c in row) for row in values[1:])
+        has_data = len(values) > 1 and any(
+            any(str(c).strip() for c in row) for row in values[1:]
+        )
         if header != V2_SCHEMAS[name] and not has_data:
             write_raw(name, [V2_SCHEMAS[name]])
+            snapshot[name] = [V2_SCHEMAS[name]]
 
-    _migrate_accounts(summary, owner)
-    _migrate_categories(summary)
-    _seed_tags(summary)
-    _seed_settings(summary, owner)
-    _write_meta(summary, owner)
+    _migrate_accounts(summary, owner, snapshot.get("Accounts"))
+    _migrate_categories(summary, snapshot.get("Categories"))
+    _seed_tags(summary, snapshot.get("Tags"))
+    _seed_settings(summary, owner, snapshot.get("Settings"))
+    _write_meta(summary, owner, snapshot.get("Meta"))
 
-    clear_cache()
+    # Keep the batch-read snapshot: writes above already invalidated the tabs
+    # they touched, and clearing here would force another full read on first paint.
     summary["finished"] = now_iso()
     return summary
 

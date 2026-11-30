@@ -118,6 +118,7 @@ DEFAULT_CATEGORIES = {
     ],
     "Investment": [
         "Mutual Funds", "Direct Equity", "Bonds", "PPF", "Real Estate",
+        "Fixed Deposits", "Crypto",
     ],
 }
 

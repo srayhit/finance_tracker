@@ -762,7 +762,7 @@ def _stock_buy_form(user: str) -> None:
         asset_type = str(existing.get("AssetType", "equity"))
         name = str(existing.get("Name", ""))
         symbol = str(existing.get("Symbol", ""))
-        unit = str(existing.get("Unit", "units"))
+        unit = str(existing.get("Unit", "units")).strip() or "units"
         st.caption(
             f"{asset_label(existing)} · held {float(existing.get('Quantity') or 0):g} {unit} · "
             f"avg cost {money(existing.get('AvgCost'))}"
@@ -778,11 +778,14 @@ def _stock_buy_form(user: str) -> None:
         name = c4.text_input("Asset name", key=f"{prefix}_name", placeholder="NIFTY 50 ETF")
         c5, c6 = st.columns([1, 1])
         symbol = c5.text_input("Symbol", key=f"{prefix}_symbol", placeholder="NIFTYBEES")
-        unit = c6.text_input("Unit", value="units", key=f"{prefix}_unit")
+        # Stocks and funds are always counted in units; the unit label is not
+        # user-editable. Physical assets keep their own unit (g, piece, ...).
+        unit = "units"
+        c6.caption("Quantity is the number of units. Price is per unit.")
     c7, c8, c9 = st.columns([1, 1, 1])
     quantity = c7.number_input("Quantity", min_value=0.0, step=1.0, format="%.4f", key=f"{prefix}_qty")
     default_price = as_int(existing.get("CurrentPrice")) if existing else 0
-    unit_price = _amount_input("Unit price (₹)", f"{prefix}_price", default_paise=default_price)
+    unit_price = _amount_input("Price per unit (₹)", f"{prefix}_price", default_paise=default_price)
     fees = _amount_input("Fees (₹)", f"{prefix}_fees")
     notes = st.text_input("Notes", key=f"{prefix}_notes")
     is_private = st.checkbox("Private ledger entry", key=f"{prefix}_private")
@@ -792,7 +795,7 @@ def _stock_buy_form(user: str) -> None:
             st.error("Quantity must be greater than zero.")
             return
         if unit_price <= 0:
-            st.error("Unit price must be greater than zero.")
+            st.error("Price per unit must be greater than zero.")
             return
         if not existing and not name.strip():
             st.error("Asset name is required.")
@@ -831,11 +834,11 @@ def _stock_buy_form(user: str) -> None:
             [
                 ("Date", str(entry_date)),
                 ("Holding", existing_label),
-                ("Quantity", f"{quantity:g}"),
-                ("Unit price", money(unit_price)),
-                ("Gross", money(gross)),
+                ("Quantity", f"{quantity:g} {unit}"),
+                ("Price per unit", money(unit_price)),
+                ("Gross (qty × price)", money(gross)),
                 ("Fees", money(fees)),
-                ("Cash out", money(total)),
+                ("Total cost (incl. fees)", money(total)),
                 ("Paid from", _summary_account(account_id)),
                 ("Notes", notes or "—"),
             ],

@@ -66,8 +66,12 @@ def get_account(account_id_value: str) -> dict | None:
 
 def account_label(row: dict) -> str:
     nickname = str(row.get("Nickname", "")).strip() or "Unnamed"
-    kind = KIND_LABELS.get(str(row.get("Kind", "")).strip(), str(row.get("Kind", "")))
-    return f"{nickname} · {kind}"
+    kind = KIND_LABELS.get(
+        str(row.get("Kind", "")).strip(), str(row.get("Kind", ""))
+    ).strip()
+    institution = str(row.get("Institution", "")).strip()
+    parts = [part for part in (nickname, kind, institution) if part]
+    return " · ".join(parts)
 
 
 def account_options(

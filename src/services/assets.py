@@ -10,6 +10,7 @@ from __future__ import annotations
 from datetime import date
 
 from src.db.repo import append_rows, read_tab, update_row
+from src.services.categories import category_id
 from src.services.ledger import commit_batch, new_ledger_row
 from src.utils.ids import as_int, clean_text, new_id, now_iso
 from src.utils.privacy import sanitize_free_text
@@ -30,11 +31,25 @@ ASSET_TYPE_LABELS = {
     "other": "Other",
 }
 
+INVESTMENT_CATEGORY_BY_TYPE = {
+    "equity": "Direct Equity",
+    "mutual_fund": "Mutual Funds",
+    "bond": "Bonds",
+    "fd": "Fixed Deposits",
+    "crypto": "Crypto",
+}
+
 IGNORED_STATUSES = {"pending", "void", "cancelled", "failed"}
 
 
 def book_for(asset_type: str) -> str:
     return "physical" if str(asset_type).strip().lower() in PHYSICAL_TYPES else "investment"
+
+
+def investment_category_id(asset_type: str) -> str:
+    """Ledger category for a financial holding, e.g. equity -> Direct Equity."""
+    name = INVESTMENT_CATEGORY_BY_TYPE.get(str(asset_type).strip().lower(), "")
+    return category_id("Investment", name) if name else ""
 
 
 def _asset_rows(user: str | None = None) -> list[dict]:
@@ -237,7 +252,7 @@ def record_buy(
         amount_paise=total_cash,
         account_id=account_id,
         fees_paise=fees,
-        category_id="",
+        category_id=investment_category_id(asset_type),
         description=notes or f"Buy {name}",
         is_private=is_private,
         client_request_id=client_request_id,
@@ -326,6 +341,7 @@ def record_sell(
         amount_paise=net,
         account_id=account_id,
         fees_paise=fees,
+        category_id=investment_category_id(asset_type),
         description=notes or f"Sell {asset.get('Name', '')}",
         is_private=is_private,
         client_request_id=client_request_id,

@@ -18,6 +18,7 @@ st.set_page_config(
 
 from src.data_sources import active_spreadsheet_id, ensure_active_source  # noqa: E402
 from src.db.bootstrap import bootstrap  # noqa: E402
+from src.db.repo import SheetsBusyError, is_rate_limit  # noqa: E402
 from src.source_selector import render_source_selector  # noqa: E402
 from src.ui.pages import accounts, assets, bills, entry, ledger  # noqa: E402
 from src.ui.pages import settings as settings_page  # noqa: E402
@@ -91,10 +92,16 @@ except Exception as exc:
         render_source_selector()
     except Exception:
         pass
-    st.error(
-        "The Google Sheets data store could not be initialised. "
-        "Check .streamlit/secrets.toml and the sheet permissions."
-    )
+    if isinstance(exc, SheetsBusyError) or is_rate_limit(exc):
+        st.error(
+            "Google Sheets is rate-limiting requests. Wait about a minute, "
+            "then reload the page."
+        )
+    else:
+        st.error(
+            "The Google Sheets data store could not be initialised. "
+            "Check .streamlit/secrets.toml and the sheet permissions."
+        )
     st.caption(f"Startup error: {type(exc).__name__}")
     st.stop()
 

@@ -56,7 +56,10 @@ manually tested.
    - Every ID must be unique. Each spreadsheet holds one owner, so do not point
      two aliases at the same sheet.
    - The old single-sheet layout (`[spreadsheet] id = "..."`) still works and is
-     shown as the alias **Default sheet** until you add `[spreadsheets]`.
+     shown as the alias **Default sheet**.
+   - Alias pairs may also be placed under the old singular `[spreadsheet]`
+     table instead of `[spreadsheets]`; both are accepted. Use the plural form
+     for new setups.
 
 3. Install and run:
 
@@ -73,13 +76,19 @@ sheet listed under `[spreadsheets]` is selected initially.
 
 1. Pick an alias in the sidebar.
 2. Press **Confirm switch**. Until then the current sheet stays active.
-3. The app bootstraps the new sheet (if needed), clears cached reads, and reads
-   only that sheet. Unconfirmed entry plans are discarded because they belong to
-   the old sheet.
+3. The app bootstraps the new sheet (if needed), then reads only that sheet.
+   Unconfirmed entry plans are discarded because they belong to the old sheet.
+   Read caches are keyed by spreadsheet, so switching never mixes data and does
+   not force a fresh read of the sheet you came from.
 
 A failed switch keeps the previous alias active. Bootstrap is memoized per
 spreadsheet for the life of the process, so restart Streamlit after deleting
 tabs or changing aliases.
+
+Reads are cached for 60 seconds and stale tabs are refreshed together in one
+`values:batchGet` request. If Google Sheets rate-limits the app (`429`), reads
+fall back to cached data where possible and startup shows a wait-a-minute
+message. Writes are never retried automatically, to avoid duplicate appends.
 
 Every alias is separate data: accounts, ledger rows, limits, bills, settings,
 payment defaults and audit rows are not shared between spreadsheets. Category
