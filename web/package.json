@@ -1,0 +1,22 @@
+{
+  "name": "ledgerlab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "test": "node test/run.mjs",
+    "test:app": "node test/ui/all.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@fontsource-variable/roboto-flex": "6.0.2",
+    "@fontsource-variable/roboto-mono": "6.0.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

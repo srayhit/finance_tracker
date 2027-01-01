@@ -1,5 +1,7 @@
-.streamlit/*
-!.streamlit/config.toml
+# Secrets of the earlier Streamlit app. Never commit this folder.
+.streamlit/
 __pycache__/
-.DS_Store
 .venv/
+.DS_Store
+node_modules/
+web/dist/

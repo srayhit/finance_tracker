@@ -1,0 +1,2527 @@
+{
+ "accounts": [
+  {
+   "id": "account0",
+   "kind": "savings",
+   "opening": 50000000
+  },
+  {
+   "id": "account1",
+   "kind": "wallet",
+   "opening": 1234567
+  },
+  {
+   "id": "account2",
+   "kind": "cash",
+   "opening": 98765
+  },
+  {
+   "id": "account3",
+   "kind": "brokerage",
+   "opening": 80000000
+  },
+  {
+   "id": "account4",
+   "kind": "credit_card",
+   "opening": 0
+  }
+ ],
+ "ledger": [
+  {
+   "EntryID": "entry0",
+   "Date": "2026-01-01",
+   "Type": "income",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 419116,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry1",
+   "Date": "2026-01-03",
+   "Type": "adjustment",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": -5860,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry2",
+   "Date": "2026-01-04",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 304303,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry3",
+   "Date": "2026-01-05",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 449290,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry4",
+   "Date": "2026-01-06",
+   "Type": "income",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 8068,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry5",
+   "Date": "2026-01-07",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 682435,
+   "Fees": "1069",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade0"
+  },
+  {
+   "EntryID": "entry6",
+   "Date": "2026-01-08",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 250068,
+   "Fees": "1807",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade1"
+  },
+  {
+   "EntryID": "entry7",
+   "Date": "2026-01-09",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 69194,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry8",
+   "Date": "2026-01-10",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account4",
+   "Amount": 4799,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry9",
+   "Date": "2026-01-11",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account0",
+   "Amount": 196267,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry10",
+   "Date": "2026-01-12",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 295044,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry11",
+   "Date": "2026-01-13",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 102987,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry12",
+   "Date": "2026-01-14",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account4",
+   "Amount": 328292,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry13",
+   "Date": "2026-01-15",
+   "Type": "reversal",
+   "AccountID": "account2",
+   "CounterAccountID": "account4",
+   "Amount": 328292,
+   "Fees": "0",
+   "LinkedEntryID": "entry12",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry14",
+   "Date": "2026-01-16",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 300733,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry15",
+   "Date": "2026-01-17",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 246564,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry16",
+   "Date": "2026-01-18",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 890138,
+   "Fees": "475",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade2"
+  },
+  {
+   "EntryID": "entry17",
+   "Date": "2026-01-19",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 25146,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry18",
+   "Date": "2026-01-20",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 365078,
+   "Fees": "1290",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade3"
+  },
+  {
+   "EntryID": "entry19",
+   "Date": "2026-02-01",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 1452847,
+   "Fees": "1671",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade4"
+  },
+  {
+   "EntryID": "entry20",
+   "Date": "2026-02-02",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 142666,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry21",
+   "Date": "2026-02-03",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 141081,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry22",
+   "Date": "2026-02-04",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 2617949,
+   "Fees": "3",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade5"
+  },
+  {
+   "EntryID": "entry23",
+   "Date": "2026-02-05",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 99516,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry24",
+   "Date": "2026-02-06",
+   "Type": "adjustment",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 173706,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry25",
+   "Date": "2026-02-07",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 253606,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry26",
+   "Date": "2026-02-08",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 28123,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry27",
+   "Date": "2026-02-09",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 13781,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry28",
+   "Date": "2026-02-10",
+   "Type": "reversal",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 419116,
+   "Fees": "0",
+   "LinkedEntryID": "entry0",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry29",
+   "Date": "2026-02-11",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 452142,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry30",
+   "Date": "2026-02-12",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 461469,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry31",
+   "Date": "2026-02-13",
+   "Type": "reversal",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 253606,
+   "Fees": "0",
+   "LinkedEntryID": "entry25",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry32",
+   "Date": "2026-02-14",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 417841,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry33",
+   "Date": "2026-02-15",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 166852,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry34",
+   "Date": "2026-02-16",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account1",
+   "Amount": 141563,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry35",
+   "Date": "2026-02-17",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 652475,
+   "Fees": "1371",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade6"
+  },
+  {
+   "EntryID": "entry36",
+   "Date": "2026-02-18",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 253422,
+   "Fees": "1314",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade7"
+  },
+  {
+   "EntryID": "entry37",
+   "Date": "2026-02-19",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 381057,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry38",
+   "Date": "2026-02-20",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 34711,
+   "Fees": "926",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade8"
+  },
+  {
+   "EntryID": "entry39",
+   "Date": "2026-03-01",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 436370,
+   "Fees": "1742",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade9"
+  },
+  {
+   "EntryID": "entry40",
+   "Date": "2026-03-02",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 135511,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry41",
+   "Date": "2026-03-03",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 289289,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry42",
+   "Date": "2026-03-04",
+   "Type": "reversal",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 99516,
+   "Fees": "0",
+   "LinkedEntryID": "entry23",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry43",
+   "Date": "2026-03-05",
+   "Type": "reversal",
+   "AccountID": "account1",
+   "CounterAccountID": "account4",
+   "Amount": 4799,
+   "Fees": "0",
+   "LinkedEntryID": "entry8",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry44",
+   "Date": "2026-03-06",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 27000,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry45",
+   "Date": "2026-03-07",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 472061,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry46",
+   "Date": "2026-03-08",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 95439,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry47",
+   "Date": "2026-03-09",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 132833,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry48",
+   "Date": "2026-03-10",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 567950,
+   "Fees": "313",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade10"
+  },
+  {
+   "EntryID": "entry49",
+   "Date": "2026-03-11",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 104227,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry50",
+   "Date": "2026-03-12",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 374376,
+   "Fees": "819",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade11"
+  },
+  {
+   "EntryID": "entry51",
+   "Date": "2026-03-13",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 240845,
+   "Fees": "1543",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade12"
+  },
+  {
+   "EntryID": "entry52",
+   "Date": "2026-03-14",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 359303,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry53",
+   "Date": "2026-03-15",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 317057,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry54",
+   "Date": "2026-03-16",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account0",
+   "Amount": 268916,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry55",
+   "Date": "2026-03-17",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account0",
+   "Amount": 317756,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry56",
+   "Date": "2026-03-18",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 135629,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry57",
+   "Date": "2026-03-19",
+   "Type": "income",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 168500,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry58",
+   "Date": "2026-03-20",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 31020,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry59",
+   "Date": "2026-04-01",
+   "Type": "transfer",
+   "AccountID": "account0",
+   "CounterAccountID": "account4",
+   "Amount": 370723,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry60",
+   "Date": "2026-04-02",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account3",
+   "Amount": 28431,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry61",
+   "Date": "2026-04-03",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account3",
+   "Amount": 5534,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry62",
+   "Date": "2026-04-04",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 218043,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry63",
+   "Date": "2026-04-05",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account1",
+   "Amount": 233449,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry64",
+   "Date": "2026-04-06",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account2",
+   "Amount": 432617,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry65",
+   "Date": "2026-04-07",
+   "Type": "adjustment",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 54594,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry66",
+   "Date": "2026-04-08",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 445119,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry67",
+   "Date": "2026-04-09",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 137366,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry68",
+   "Date": "2026-04-10",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 80039,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry69",
+   "Date": "2026-04-11",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account0",
+   "Amount": 257857,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry70",
+   "Date": "2026-04-12",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 448272,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry71",
+   "Date": "2026-04-13",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 367248,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry72",
+   "Date": "2026-04-14",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 149521,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry73",
+   "Date": "2026-04-15",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 81806,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry74",
+   "Date": "2026-04-16",
+   "Type": "reversal",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 218043,
+   "Fees": "0",
+   "LinkedEntryID": "entry62",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry75",
+   "Date": "2026-04-17",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account0",
+   "Amount": 215423,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry76",
+   "Date": "2026-04-18",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 373201,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry77",
+   "Date": "2026-04-19",
+   "Type": "reversal",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 448272,
+   "Fees": "0",
+   "LinkedEntryID": "entry70",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry78",
+   "Date": "2026-04-20",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 282333,
+   "Fees": "902",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade13"
+  },
+  {
+   "EntryID": "entry79",
+   "Date": "2026-05-01",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 327549,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry80",
+   "Date": "2026-05-02",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 488270,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry81",
+   "Date": "2026-05-03",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 236699,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry82",
+   "Date": "2026-05-04",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 226549,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry83",
+   "Date": "2026-05-05",
+   "Type": "adjustment",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": -402760,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry84",
+   "Date": "2026-05-06",
+   "Type": "adjustment",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 347414,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry85",
+   "Date": "2026-05-07",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 2574006,
+   "Fees": "930",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade14"
+  },
+  {
+   "EntryID": "entry86",
+   "Date": "2026-05-08",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 382511,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry87",
+   "Date": "2026-05-09",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 184229,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry88",
+   "Date": "2026-05-10",
+   "Type": "adjustment",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 341945,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry89",
+   "Date": "2026-05-11",
+   "Type": "adjustment",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": -447914,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry90",
+   "Date": "2026-05-12",
+   "Type": "adjustment",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": -197999,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry91",
+   "Date": "2026-05-13",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 252322,
+   "Fees": "461",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade15"
+  },
+  {
+   "EntryID": "entry92",
+   "Date": "2026-05-14",
+   "Type": "adjustment",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": -137487,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry93",
+   "Date": "2026-05-15",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 35438,
+   "Fees": "990",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade16"
+  },
+  {
+   "EntryID": "entry94",
+   "Date": "2026-05-16",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 66089,
+   "Fees": "52",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade17"
+  },
+  {
+   "EntryID": "entry95",
+   "Date": "2026-05-17",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 158608,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry96",
+   "Date": "2026-05-18",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 20800,
+   "Fees": "1330",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade18"
+  },
+  {
+   "EntryID": "entry97",
+   "Date": "2026-05-19",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 33077,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry98",
+   "Date": "2026-05-20",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 58211,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry99",
+   "Date": "2026-06-01",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 377551,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry100",
+   "Date": "2026-06-02",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 252937,
+   "Fees": "1183",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade19"
+  },
+  {
+   "EntryID": "entry101",
+   "Date": "2026-06-03",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 496425,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry102",
+   "Date": "2026-06-04",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account0",
+   "Amount": 188351,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry103",
+   "Date": "2026-06-05",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 44498,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry104",
+   "Date": "2026-06-06",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 213457,
+   "Fees": "308",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade20"
+  },
+  {
+   "EntryID": "entry105",
+   "Date": "2026-06-07",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 1365972,
+   "Fees": "1760",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade21"
+  },
+  {
+   "EntryID": "entry106",
+   "Date": "2026-06-08",
+   "Type": "transfer",
+   "AccountID": "account3",
+   "CounterAccountID": "account0",
+   "Amount": 130067,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry107",
+   "Date": "2026-06-09",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 495045,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry108",
+   "Date": "2026-06-10",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 663832,
+   "Fees": "631",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade22"
+  },
+  {
+   "EntryID": "entry109",
+   "Date": "2026-06-11",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 457211,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry110",
+   "Date": "2026-06-12",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 624089,
+   "Fees": "899",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade23"
+  },
+  {
+   "EntryID": "entry111",
+   "Date": "2026-06-13",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account2",
+   "Amount": 203950,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry112",
+   "Date": "2026-06-14",
+   "Type": "reversal",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 69194,
+   "Fees": "0",
+   "LinkedEntryID": "entry7",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry113",
+   "Date": "2026-06-15",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account1",
+   "Amount": 496581,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry114",
+   "Date": "2026-06-16",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account4",
+   "Amount": 172099,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry115",
+   "Date": "2026-06-17",
+   "Type": "reversal",
+   "AccountID": "account4",
+   "CounterAccountID": "account0",
+   "Amount": 215423,
+   "Fees": "0",
+   "LinkedEntryID": "entry75",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry116",
+   "Date": "2026-06-18",
+   "Type": "transfer",
+   "AccountID": "account3",
+   "CounterAccountID": "account1",
+   "Amount": 398435,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry117",
+   "Date": "2026-06-19",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 353932,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry118",
+   "Date": "2026-06-20",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 378003,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry119",
+   "Date": "2026-07-01",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 128347,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry120",
+   "Date": "2026-07-02",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 2208673,
+   "Fees": "804",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade24"
+  },
+  {
+   "EntryID": "entry121",
+   "Date": "2026-07-03",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 2560219,
+   "Fees": "1292",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade25"
+  },
+  {
+   "EntryID": "entry122",
+   "Date": "2026-07-04",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account3",
+   "Amount": 388800,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry123",
+   "Date": "2026-07-05",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 140027,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry124",
+   "Date": "2026-07-06",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 389166,
+   "Fees": "93",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade26"
+  },
+  {
+   "EntryID": "entry125",
+   "Date": "2026-07-07",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 393626,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry126",
+   "Date": "2026-07-08",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 403610,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry127",
+   "Date": "2026-07-09",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 210794,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry128",
+   "Date": "2026-07-10",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 44054,
+   "Fees": "1966",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade27"
+  },
+  {
+   "EntryID": "entry129",
+   "Date": "2026-07-11",
+   "Type": "reversal",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 373201,
+   "Fees": "0",
+   "LinkedEntryID": "entry76",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry130",
+   "Date": "2026-07-12",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account3",
+   "Amount": 434582,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry131",
+   "Date": "2026-07-13",
+   "Type": "transfer",
+   "AccountID": "account3",
+   "CounterAccountID": "account1",
+   "Amount": 27305,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry132",
+   "Date": "2026-07-14",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 340642,
+   "Fees": "1556",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade28"
+  },
+  {
+   "EntryID": "entry133",
+   "Date": "2026-07-15",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 596468,
+   "Fees": "1486",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade29"
+  },
+  {
+   "EntryID": "entry134",
+   "Date": "2026-07-16",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account2",
+   "Amount": 152294,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry135",
+   "Date": "2026-07-17",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 452668,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry136",
+   "Date": "2026-07-18",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 220519,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry137",
+   "Date": "2026-07-19",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 422335,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry138",
+   "Date": "2026-07-20",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 435404,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry139",
+   "Date": "2026-08-01",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 72415,
+   "Fees": "900",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade30"
+  },
+  {
+   "EntryID": "entry140",
+   "Date": "2026-08-02",
+   "Type": "adjustment",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 47179,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry141",
+   "Date": "2026-08-03",
+   "Type": "expense",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 53673,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry142",
+   "Date": "2026-08-04",
+   "Type": "adjustment",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 199158,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry143",
+   "Date": "2026-08-05",
+   "Type": "income",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 286435,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry144",
+   "Date": "2026-08-06",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 326698,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry145",
+   "Date": "2026-08-07",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account2",
+   "Amount": 287745,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry146",
+   "Date": "2026-08-08",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 87441,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry147",
+   "Date": "2026-08-09",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 1261094,
+   "Fees": "926",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade31"
+  },
+  {
+   "EntryID": "entry148",
+   "Date": "2026-08-10",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 404015,
+   "Fees": "1866",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade32"
+  },
+  {
+   "EntryID": "entry149",
+   "Date": "2026-08-11",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 53389,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry150",
+   "Date": "2026-08-12",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 108796,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry151",
+   "Date": "2026-08-13",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 60919,
+   "Fees": "238",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade33"
+  },
+  {
+   "EntryID": "entry152",
+   "Date": "2026-08-14",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account3",
+   "Amount": 122319,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry153",
+   "Date": "2026-08-15",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 93088,
+   "Fees": "1408",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade34"
+  },
+  {
+   "EntryID": "entry154",
+   "Date": "2026-08-16",
+   "Type": "transfer",
+   "AccountID": "account4",
+   "CounterAccountID": "account3",
+   "Amount": 334645,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry155",
+   "Date": "2026-08-17",
+   "Type": "reversal",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 128347,
+   "Fees": "0",
+   "LinkedEntryID": "entry119",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry156",
+   "Date": "2026-08-18",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 25700,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry157",
+   "Date": "2026-08-19",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 518985,
+   "Fees": "260",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade35"
+  },
+  {
+   "EntryID": "entry158",
+   "Date": "2026-08-20",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 300050,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry159",
+   "Date": "2026-09-01",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 397614,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry160",
+   "Date": "2026-09-02",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 228251,
+   "Fees": "1914",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade36"
+  },
+  {
+   "EntryID": "entry161",
+   "Date": "2026-09-03",
+   "Type": "transfer",
+   "AccountID": "account0",
+   "CounterAccountID": "account1",
+   "Amount": 265845,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry162",
+   "Date": "2026-09-04",
+   "Type": "income",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 44748,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry163",
+   "Date": "2026-09-05",
+   "Type": "reversal",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 353932,
+   "Fees": "0",
+   "LinkedEntryID": "entry117",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry164",
+   "Date": "2026-09-06",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 430928,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry165",
+   "Date": "2026-09-07",
+   "Type": "reversal",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 422335,
+   "Fees": "0",
+   "LinkedEntryID": "entry137",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry166",
+   "Date": "2026-09-08",
+   "Type": "adjustment",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 320460,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry167",
+   "Date": "2026-09-09",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 41771,
+   "Fees": "478",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade37"
+  },
+  {
+   "EntryID": "entry168",
+   "Date": "2026-09-10",
+   "Type": "income",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 257797,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry169",
+   "Date": "2026-09-11",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account4",
+   "Amount": 272811,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry170",
+   "Date": "2026-09-12",
+   "Type": "adjustment",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": -206392,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry171",
+   "Date": "2026-09-13",
+   "Type": "transfer",
+   "AccountID": "account3",
+   "CounterAccountID": "account1",
+   "Amount": 399869,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry172",
+   "Date": "2026-09-14",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 357568,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry173",
+   "Date": "2026-09-15",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 326449,
+   "Fees": "956",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade38"
+  },
+  {
+   "EntryID": "entry174",
+   "Date": "2026-09-16",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 366274,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry175",
+   "Date": "2026-09-17",
+   "Type": "adjustment",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": -271102,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry176",
+   "Date": "2026-09-18",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 21319,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry177",
+   "Date": "2026-09-19",
+   "Type": "adjustment",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": -160404,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry178",
+   "Date": "2026-09-20",
+   "Type": "stock_sell",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 94530,
+   "Fees": "1732",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade39"
+  },
+  {
+   "EntryID": "entry179",
+   "Date": "2026-10-01",
+   "Type": "transfer",
+   "AccountID": "account2",
+   "CounterAccountID": "account4",
+   "Amount": 278021,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry180",
+   "Date": "2026-10-02",
+   "Type": "expense",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 335423,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry181",
+   "Date": "2026-10-03",
+   "Type": "transfer",
+   "AccountID": "account3",
+   "CounterAccountID": "account0",
+   "Amount": 242971,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry182",
+   "Date": "2026-10-04",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 340148,
+   "Fees": "336",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade40"
+  },
+  {
+   "EntryID": "entry183",
+   "Date": "2026-10-05",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 1361671,
+   "Fees": "1777",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade41"
+  },
+  {
+   "EntryID": "entry184",
+   "Date": "2026-10-06",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 350251,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry185",
+   "Date": "2026-10-07",
+   "Type": "adjustment",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 251242,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry186",
+   "Date": "2026-10-08",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 366215,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry187",
+   "Date": "2026-10-09",
+   "Type": "expense",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 442828,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry188",
+   "Date": "2026-10-10",
+   "Type": "reversal",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 27000,
+   "Fees": "0",
+   "LinkedEntryID": "entry44",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry189",
+   "Date": "2026-10-11",
+   "Type": "expense",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 494485,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry190",
+   "Date": "2026-10-12",
+   "Type": "expense",
+   "AccountID": "account4",
+   "CounterAccountID": "",
+   "Amount": 54776,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry191",
+   "Date": "2026-10-13",
+   "Type": "income",
+   "AccountID": "account2",
+   "CounterAccountID": "",
+   "Amount": 29036,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry192",
+   "Date": "2026-10-14",
+   "Type": "transfer",
+   "AccountID": "account1",
+   "CounterAccountID": "account4",
+   "Amount": 496487,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry193",
+   "Date": "2026-10-15",
+   "Type": "reversal",
+   "AccountID": "account1",
+   "CounterAccountID": "",
+   "Amount": 494485,
+   "Fees": "0",
+   "LinkedEntryID": "entry189",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry194",
+   "Date": "2026-10-16",
+   "Type": "reversal",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 449290,
+   "Fees": "0",
+   "LinkedEntryID": "entry3",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry195",
+   "Date": "2026-10-17",
+   "Type": "income",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 304561,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry196",
+   "Date": "2026-10-18",
+   "Type": "adjustment",
+   "AccountID": "account0",
+   "CounterAccountID": "",
+   "Amount": 140114,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  },
+  {
+   "EntryID": "entry197",
+   "Date": "2026-10-19",
+   "Type": "stock_buy",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": 836273,
+   "Fees": "584",
+   "LinkedEntryID": "",
+   "LinkedTradeID": "trade42"
+  },
+  {
+   "EntryID": "entry198",
+   "Date": "2026-10-20",
+   "Type": "adjustment",
+   "AccountID": "account3",
+   "CounterAccountID": "",
+   "Amount": -37901,
+   "Fees": "0",
+   "LinkedEntryID": "",
+   "LinkedTradeID": ""
+  }
+ ],
+ "trades": {
+  "trade0": {
+   "asset": "asset0",
+   "quantity": 15.975,
+   "gross": 681366,
+   "fee": 1069
+  },
+  "trade1": {
+   "asset": "asset1",
+   "quantity": 3.779,
+   "gross": 248261,
+   "fee": 1807
+  },
+  "trade2": {
+   "asset": "asset1",
+   "quantity": 14.623,
+   "gross": 889663,
+   "fee": 475
+  },
+  "trade3": {
+   "asset": "asset0",
+   "quantity": 5.763,
+   "gross": 366368,
+   "fee": 1290
+  },
+  "trade4": {
+   "asset": "asset2",
+   "quantity": 19.108,
+   "gross": 1451176,
+   "fee": 1671
+  },
+  "trade5": {
+   "asset": "asset1",
+   "quantity": 30.223,
+   "gross": 2617946,
+   "fee": 3
+  },
+  "trade6": {
+   "asset": "asset2",
+   "quantity": 31.532,
+   "gross": 651104,
+   "fee": 1371
+  },
+  "trade7": {
+   "asset": "asset0",
+   "quantity": 16.065,
+   "gross": 252108,
+   "fee": 1314
+  },
+  "trade8": {
+   "asset": "asset1",
+   "quantity": 21.616,
+   "gross": 35637,
+   "fee": 926
+  },
+  "trade9": {
+   "asset": "asset1",
+   "quantity": 28.175,
+   "gross": 434628,
+   "fee": 1742
+  },
+  "trade10": {
+   "asset": "asset1",
+   "quantity": 25.208,
+   "gross": 568263,
+   "fee": 313
+  },
+  "trade11": {
+   "asset": "asset0",
+   "quantity": 26.277,
+   "gross": 375195,
+   "fee": 819
+  },
+  "trade12": {
+   "asset": "asset3",
+   "quantity": 4.121,
+   "gross": 239302,
+   "fee": 1543
+  },
+  "trade13": {
+   "asset": "asset1",
+   "quantity": 3.979,
+   "gross": 281431,
+   "fee": 902
+  },
+  "trade14": {
+   "asset": "asset3",
+   "quantity": 32.796,
+   "gross": 2573076,
+   "fee": 930
+  },
+  "trade15": {
+   "asset": "asset3",
+   "quantity": 21.124,
+   "gross": 251861,
+   "fee": 461
+  },
+  "trade16": {
+   "asset": "asset3",
+   "quantity": 16.404,
+   "gross": 34448,
+   "fee": 990
+  },
+  "trade17": {
+   "asset": "asset2",
+   "quantity": 26.561,
+   "gross": 66141,
+   "fee": 52
+  },
+  "trade18": {
+   "asset": "asset2",
+   "quantity": 17.049,
+   "gross": 22130,
+   "fee": 1330
+  },
+  "trade19": {
+   "asset": "asset3",
+   "quantity": 35.978,
+   "gross": 254120,
+   "fee": 1183
+  },
+  "trade20": {
+   "asset": "asset3",
+   "quantity": 2.77,
+   "gross": 213765,
+   "fee": 308
+  },
+  "trade21": {
+   "asset": "asset2",
+   "quantity": 16.474,
+   "gross": 1364212,
+   "fee": 1760
+  },
+  "trade22": {
+   "asset": "asset2",
+   "quantity": 9.504,
+   "gross": 664463,
+   "fee": 631
+  },
+  "trade23": {
+   "asset": "asset3",
+   "quantity": 35.697,
+   "gross": 624988,
+   "fee": 899
+  },
+  "trade24": {
+   "asset": "asset2",
+   "quantity": 32.887,
+   "gross": 2207869,
+   "fee": 804
+  },
+  "trade25": {
+   "asset": "asset4",
+   "quantity": 28.442,
+   "gross": 2558927,
+   "fee": 1292
+  },
+  "trade26": {
+   "asset": "asset4",
+   "quantity": 10.272,
+   "gross": 389073,
+   "fee": 93
+  },
+  "trade27": {
+   "asset": "asset4",
+   "quantity": 21.203,
+   "gross": 46020,
+   "fee": 1966
+  },
+  "trade28": {
+   "asset": "asset4",
+   "quantity": 4.777,
+   "gross": 339086,
+   "fee": 1556
+  },
+  "trade29": {
+   "asset": "asset4",
+   "quantity": 15.912,
+   "gross": 597954,
+   "fee": 1486
+  },
+  "trade30": {
+   "asset": "asset1",
+   "quantity": 15.996,
+   "gross": 73315,
+   "fee": 900
+  },
+  "trade31": {
+   "asset": "asset4",
+   "quantity": 30.162,
+   "gross": 1260168,
+   "fee": 926
+  },
+  "trade32": {
+   "asset": "asset4",
+   "quantity": 11.822,
+   "gross": 402149,
+   "fee": 1866
+  },
+  "trade33": {
+   "asset": "asset1",
+   "quantity": 11.482,
+   "gross": 61157,
+   "fee": 238
+  },
+  "trade34": {
+   "asset": "asset4",
+   "quantity": 2.203,
+   "gross": 91680,
+   "fee": 1408
+  },
+  "trade35": {
+   "asset": "asset2",
+   "quantity": 46.887,
+   "gross": 519245,
+   "fee": 260
+  },
+  "trade36": {
+   "asset": "asset4",
+   "quantity": 29.966,
+   "gross": 230165,
+   "fee": 1914
+  },
+  "trade37": {
+   "asset": "asset4",
+   "quantity": 2.152,
+   "gross": 41293,
+   "fee": 478
+  },
+  "trade38": {
+   "asset": "asset5",
+   "quantity": 32.968,
+   "gross": 325493,
+   "fee": 956
+  },
+  "trade39": {
+   "asset": "asset5",
+   "quantity": 11.15,
+   "gross": 96262,
+   "fee": 1732
+  },
+  "trade40": {
+   "asset": "asset5",
+   "quantity": 15.77,
+   "gross": 339812,
+   "fee": 336
+  },
+  "trade41": {
+   "asset": "asset4",
+   "quantity": 39.018,
+   "gross": 1359894,
+   "fee": 1777
+  },
+  "trade42": {
+   "asset": "asset5",
+   "quantity": 17.865,
+   "gross": 835689,
+   "fee": 584
+  }
+ },
+ "expected": {
+  "balances": {
+   "account0": 49749400,
+   "account1": 226289,
+   "account2": -3802578,
+   "account3": 60919460,
+   "account4": -4139447
+  },
+  "holdings": {
+   "asset0": {
+    "quantity": 0.0,
+    "avgCost": 26246,
+    "realized": -196403,
+    "proceeds": 739454
+   },
+   "asset1": {
+    "quantity": 6.477,
+    "avgCost": 48691,
+    "realized": -3425493,
+    "proceeds": 735995
+   },
+   "asset2": {
+    "quantity": 0.0,
+    "avgCost": 68172,
+    "realized": -4410261,
+    "proceeds": 1269706
+   },
+   "asset3": {
+    "quantity": 0.0,
+    "avgCost": 41677,
+    "realized": -2012128,
+    "proceeds": 1090483
+   },
+   "asset4": {
+    "quantity": 61.767,
+    "avgCost": 37476,
+    "realized": -3268086,
+    "proceeds": 868773
+   },
+   "asset5": {
+    "quantity": 55.453,
+    "avgCost": 25111,
+    "realized": -15877,
+    "proceeds": 94530
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-look="calm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EE7B30">
+<title>LedgerLab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-locked="1">
+<p class="notice" id="warn" role="alert" hidden></p>
+<div class="notice" id="fresh" role="status" hidden>A new version is ready. <button class="btn small" data-reloadnow>Update now</button></div>
+<div id="gate"></div>
+<header class="top"><div class="brand"></div><button class="topsync" data-syncnow><span data-syncs></span></button></header>
+<div class="app"><nav class="side" aria-label="Main"></nav><div><div class="stripes"></div><main id="main"></main></div></div>
+<nav class="tabs" aria-label="Main"></nav>
+<button class="fab" id="fab" aria-label="Add entry"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<dialog id="dlg"></dialog><div id="tip" role="status"></div><div id="toast" role="status"></div>
+<noscript>LedgerLab needs JavaScript.</noscript>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

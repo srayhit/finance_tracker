@@ -1,0 +1,80 @@
+# LedgerLab
+
+A private money tracker for a household. It runs in the browser, installs on a phone or computer, works offline, and has no server of its own. Nothing here needs a paid plan or a card.
+
+- The ledger is encrypted on the device (AES-256-GCM) before it is stored or synced.
+- Sync uses your own Google Drive, with permission only for files LedgerLab made.
+- The optional Google Sheet is a readable copy. It is **not** encrypted.
+
+## Set it up
+
+### 1. Put it online (Cloudflare Pages, free)
+
+1. Sign up at <https://dash.cloudflare.com>. Choose the free plan and don't add a card.
+2. Open **Workers & Pages**, then **Create application**, **Get started** (under Pages), and **Drag and drop your files**.
+3. Choose a project name, then drag in the `web/dist` folder and select **Deploy site**.
+4. Your address is `https://<project>.pages.dev`. Open it to check that LedgerLab starts.
+
+Only the empty app is online. Your ledger is never uploaded there.
+
+### 2. Let it use your Google Drive
+
+Use the Google account that should hold the ledger. Every device signs in with this same account.
+
+1. Open <https://console.cloud.google.com>. Create a project called `LedgerLab`. If you are offered a free trial or asked for a card, skip it: **never link a billing account**.
+2. Under **APIs & Services > Library**, enable **Google Drive API** and **Google Sheets API**.
+3. Open **Google Auth Platform** and select **Get started**. App name `LedgerLab`, your email for support and contact, audience **External**.
+4. Under **Audience**, select **Publish app**, so its status is **In production**. If it stays in Testing, access expires every 7 days.
+5. Under **Clients**, select **Create client**:
+   - Application type: **Web application**
+   - Authorized redirect URIs: `https://<project>.pages.dev/signin.html`
+6. Copy the **Client ID**, which ends in `apps.googleusercontent.com`. You don't need the client secret.
+
+### 3. Start your ledger on the computer
+
+1. Open your address, choose **Start a new ledger**, and save the recovery key somewhere safe.
+2. Open **Sync**, paste the client ID, and select **Save**, then **Sign in and sync**. Allow the Google Drive access.
+3. Optional: select **Create my Sheet**.
+
+### 4. Add your Android phone
+
+1. On the computer, open **Sync** and copy the link under **Add your phone or another device**. Send it to your phone.
+2. Open it in **Chrome**. Choose **Connect to my ledger in Google Drive**, sign in with the same Google account, and enter your passphrase.
+3. Choose **Settings**, then **Install LedgerLab**. Or use Chrome's menu, then **Add to Home screen** and **Install**.
+
+Other people in the household do the same on their own phones.
+
+### Updating
+
+Upload the new `web/dist` to the same Cloudflare project (**Create new deployment**). Open copies of the app then offer **Update now**. Your data stays where it is.
+
+## Good to know
+
+- Google sign-in lasts about an hour. After that, tap **Sync** to sign in again. Everything keeps working and saving without it.
+- There is no way to reset a passphrase without the recovery key.
+- Keep an encrypted backup (**Settings > Download backup**), and keep it somewhere other than your phone.
+- Keep the same web address. The browser ties the ledger on a device to it, so moving means syncing or restoring a backup.
+- If the same entry is corrected on two devices while both are offline, the later text wins but both changes to the balance apply. **Update balance** puts it right.
+
+## What leaves the device
+
+| To | What |
+|---|---|
+| Your Google Drive | Encrypted files, and the readable Sheet if you make one |
+| `api.frankfurter.dev` | A request for the whole US dollar rate table. Nothing about you |
+| `api.mfapi.in` | The fund name you search for, and the codes of funds you hold when you refresh prices |
+
+Each service also sees your internet address, as any website does.
+
+## For developers
+
+Plain JavaScript screens (`src/ui`, joined in order at build), typed and tested rules (`src/domain`, `src/core`), no runtime dependencies.
+
+```
+npm install
+npm run build       # writes dist/
+npm start           # http://localhost:5173
+npm test            # rules, encryption, merging
+npm run test:app    # the built app in headless Chrome
+npm run typecheck
+```
