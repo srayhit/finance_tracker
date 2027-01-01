@@ -44,6 +44,16 @@ Use the Google account that should hold the ledger. Every device signs in with t
 
 Other people in the household do the same on their own phones.
 
+### 5. Optional: phone reminders
+
+Google Calendar can remind you at 9 in the morning, the day before a payment is due and on the day.
+
+1. In Google Cloud, under **APIs & Services > Library**, enable **Google Calendar API**. It is free without a billing account, like the others.
+2. In LedgerLab, open **Sync**, select **Turn on reminders**, and allow the calendar access.
+3. On your phone, use the Google Calendar app with the same Google account, with its notifications on.
+
+LedgerLab makes its own calendar, called LedgerLab, and can't see your others. Reminders follow your Schedule each time you sync.
+
 ### Updating
 
 Upload the new `web/dist` to the same Cloudflare project (**Create new deployment**). Open copies of the app then offer **Update now**. Your data stays where it is.
@@ -51,6 +61,7 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 ## Good to know
 
 - Google sign-in lasts about an hour. After that, tap **Sync** to sign in again. Everything keeps working and saving without it.
+- Give a card its statement day (**Accounts > Set statement day**) to see what's due now apart from what you've bought since.
 - There is no way to reset a passphrase without the recovery key.
 - Keep an encrypted backup (**Settings > Download backup**), and keep it somewhere other than your phone.
 - Keep the same web address. The browser ties the ledger on a device to it, so moving means syncing or restoring a backup.
@@ -61,6 +72,7 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 | To | What |
 |---|---|
 | Your Google Drive | Encrypted files, and the readable Sheet if you make one |
+| Your Google Calendar | Only if you turn on reminders: names and due dates, not encrypted. Never amounts |
 | `api.frankfurter.dev` | A request for the whole US dollar rate table. Nothing about you |
 | `api.mfapi.in` | The fund name you search for, and the codes of funds you hold when you refresh prices |
 

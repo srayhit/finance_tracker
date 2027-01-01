@@ -1,9 +1,9 @@
 // A pretend Google: sign-in, Drive and Sheets, close enough for the calls the app makes.
 export function fakeGoogle() {
-  const files = new Map(), sheets = new Map();
+  const files = new Map(), sheets = new Map(), calendars = new Map();
   let n = 0;
   const g = {
-    files, sheets, fail: 0, signins: 0, deny: false,
+    files, sheets, calendars, calendarOn: true, fail: 0, signins: 0, deny: false,
     handler(req, res) {
       const url = new URL(req.url, 'http://x');
       if (!url.pathname.startsWith('/fake/')) return false;
@@ -14,7 +14,7 @@ export function fakeGoogle() {
       return true;
     },
     // Signing in happens on another site, as it does for real. That also keeps the app's offline worker out of it.
-    use: (origin) => `Object.assign(Core.api,{auth:'${origin.replace('localhost','127.0.0.1')}/fake/auth',drive:'${origin}/fake/drive',upload:'${origin}/fake/upload',sheets:'${origin}/fake/sheets'})`,
+    use: (origin) => `Object.assign(Core.api,{auth:'${origin.replace('localhost','127.0.0.1')}/fake/auth',drive:'${origin}/fake/drive',upload:'${origin}/fake/upload',sheets:'${origin}/fake/sheets',calendar:'${origin}/fake/calendar'})`,
   };
   const meta = (id) => ({ id, ...files.get(id), data: undefined });
   const put = (id, more) => { files.set(id, { name: '', createdTime: String(++n).padStart(5, '0'), appProperties: {}, ...files.get(id), ...more, md5Checksum: 'm' + ++n }); return meta(id); };
@@ -27,6 +27,18 @@ export function fakeGoogle() {
     }
     if (g.fail) return json({ error: { message: 'pretend problem' } }, g.fail);
     if (req.headers.authorization !== 'Bearer tok') return json({}, 401);
+    if (path.startsWith('calendar')) {
+      if (!g.calendarOn) return json({ error: { message: 'Google Calendar API has not been used in project 1 before or it is disabled.' } }, 403);
+      const [, cid, eid] = /^calendar\/calendars\/?([^/]*)(?:\/events\/?(.*))?$/.exec(path), list = calendars.get(cid);
+      if (!cid) { const made = 'cal' + ++n; calendars.set(made, new Map()); return json({ id: made }); }
+      if (!list) return json({ error: { message: 'Not Found' } }, 404);
+      if (req.method === 'GET') return json({ items: [...list.values()] });
+      g.calendarWrites = (g.calendarWrites ?? 0) + 1;
+      if (req.method === 'DELETE') { eid ? list.delete(eid) : calendars.delete(cid); return res.writeHead(204).end(); }
+      const key = eid || 'event' + ++n;
+      list.set(key, { ...read(), id: key });
+      return json(list.get(key));
+    }
     const id = path.split('/files/')[1];
     if (path.startsWith('upload')) {
       if (req.method === 'PATCH') return json(put(id, { data: body }));

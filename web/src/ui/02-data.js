@@ -60,7 +60,7 @@ const budRows=b=>inMonth(NOWYM,()=>unscoped(spendRows)).filter(x=>!x.big&&(!b.w|
 function budWatch(){BUD.forEach(b=>{const s=budSpent(b),n=s>b.lim?2:s>=b.lim*b.warn/100?1:0;if(b.lvl!==undefined&&n>b.lvl)alerts.push(budName(b)+(n===2?' is now over budget':` budget is ${Math.floor(s/b.lim*100)}% used`));b.lvl=n})}
 let cash,dues,hold,things,LOAN,NET,OVERSEAS,way;
 function recalc(){
- shownNames();budWatch();totals()}
+ cardDates();shownNames();budWatch();totals()}
 function totals(){
  cash=sum(Object.values(A).filter(a=>!a.lim),a=>conv(a.b,a.c));
  dues=sum(Object.values(A).filter(a=>a.lim),a=>conv(-a.b,a.c));

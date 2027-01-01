@@ -14,7 +14,7 @@ function openNew(k){
  const F2={
  ins:['Add insurance',inp('Name','n','placeholder="Health cover" required')+pick('Type','type',['Term life','Health','Car or bike','Home','Travel','Other'].map(x=>[x,x]))+inp('Cover amount','cover',NUM)+inp('Premium','bal',NUM+' required')+pick('Paid','rep',['Yearly','Every 6 months','Every 3 months','Monthly'].map(x=>[x,x]))+pick('Paid from','ac',payers(true))+inp('Renewal date','date',`type="date" value="${shiftYM(NOWYM,1)}-01" min="${TODAYISO}"`)+belongs()+'<div class="field" style="grid-column:1/-1">Does it pay you back at the end? <button type="button" class="btn small" style="margin-left:8px" data-fixnew="LIC savings policy">Add it as a savings policy</button></div>'],
  bank:['Add a bank account',inp('Nickname','n','placeholder="Joint savings" required')+inp('Bank (optional)','bank')+pick('Type','type',[['Savings','Savings'],['Current','Current'],['Checking','Checking (US)']])+pick('Currency','c',CUR)+inp('Balance now','bal',NUM+' value="0"')+inp('As of','date',`type="date" value="${TODAYISO}" max="${TODAYISO}"`)+belongs()],
- card:['Add a credit card',inp('Nickname','n','placeholder="Travel card" required')+inp('Bank (optional)','bank')+pick('Currency','c',CUR)+inp('Credit limit','lim',NUM+' required')+inp('Owed now','bal',NUM+' value="0"')+inp('Payment due day (1–31)','due','type="number" min="1" max="31" required')+belongs()],
+ card:['Add a credit card',inp('Nickname','n','placeholder="Travel card" required')+inp('Bank (optional)','bank')+pick('Currency','c',CUR)+inp('Credit limit','lim',NUM+' required')+inp('Owed now','bal',NUM+' value="0"')+inp('Payment due day (1–31)','due','type="number" min="1" max="31" required')+inp('Statement day (optional)','sd','type="number" min="1" max="31" placeholder="20"')+belongs()],
  broker:['Add a brokerage',inp('Name','n','placeholder="Zerodha" required')+pick('Currency','c',CUR)+inp('Cash in it now','bal',NUM+' value="0"')+belongs()+'<p class="sub" style="grid-column:1/-1">What you buy in it belongs to the same person. Add the investments you already hold from Investments › New entry.</p>'],
  wallet:['Add a wallet',inp('Nickname','n','placeholder="Metro wallet" required')+pick('Currency','c',CUR)+inp('Balance now','bal',NUM+' value="0"')+belongs()],
  cash:['Add cash',inp('Nickname','n','placeholder="Cash at home" required')+pick('Currency','c',CUR)+inp('Amount now','bal',NUM+' value="0"')+belongs()],
@@ -39,6 +39,8 @@ function saveNew(f){
   if(!(N(v.lim)>0))return fail('Enter the credit limit.');
   const d=+v.due,iso=nextDay(d);
   A[id]={n,bank:v.bank,k:'Credit card',c:v.c,b:-N(v.bal),lim:N(v.lim),next:iso,day:d,o:v.o};
+  /* A statement whose due date has passed is taken as paid, so nothing looks late on the first day. */
+  if(+v.sd){A[id].sd=+v.sd;const s=stmt(id);if(s.by<TODAYISO&&s.due)A[id].stm={d:s.from,adj:-s.due}}
  }else A[id]={n,bank:v.bank||'',k:k==='bank'?v.type:NEW[k][0],c:v.c,b:N(v.bal),o:v.o};
  recalc();if(pending){const l=pending;pending=null;toast(n+' added');return review(l)}
  $('#dlg').close();if(after){after=null;if(A[id].c===inst()?.c)TR.ac=id;go('trade');return toast(n+' added')}go(k==='bill'||k==='ins'?'plan':'accounts');scrollTo(0,0);toast(k==='bill'?(v.paid==='yes'?n+' saved to your ledger':n+' is in your schedule. Tap '+(v.type==='Income'?'Mark received when it arrives':'Mark paid when you pay')+''):`${n} added`)}

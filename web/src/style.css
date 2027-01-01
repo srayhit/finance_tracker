@@ -231,3 +231,4 @@ body[data-locked] .app,body[data-locked] .tabs,body[data-locked] .fab,body[data-
 .reckey{background:var(--wash);border-radius:16px;padding:16px;font-size:18px;text-align:center;overflow-wrap:anywhere;user-select:all}
 .notice{background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px}.notice .btn{color:var(--ink)}
 .topsync{border:0;background:none;color:var(--ink);font-size:13px;font-weight:600;min-height:44px;padding:0 4px}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--wash);border-radius:14px;padding:10px 12px;margin:10px 0}

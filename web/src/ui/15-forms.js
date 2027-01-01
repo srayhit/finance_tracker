@@ -2,7 +2,7 @@
 let EF={};
 const TYPES={Expense:'expense',Income:'income',Refund:'refund',Transfer:'transfer','Card payment':'card'};
 function form(t){EF={t,w:ME,part:'',w2:'',amt:'',date:TODAYISO,ac:mine('sal'),to:'',desc:'',cat:'needs',tag:'',qty:'',recv:'',fee:'',orig:''};if(!isOpen(EF.to)||EF.to===EF.ac)EF.to=Object.keys(A).find(i=>i!==EF.ac);EF.w=own(A[EF.ac]);if(t==='Card payment'){const c=Object.entries(A).filter(([,a])=>a.lim).sort((a,b)=>a[1].b-b[1].b)[0];EF.to=c?.[0]||'';if(c)cardPick()}drawForm()}
-function cardPick(){const c=A[EF.to];EF.amt=c.b<0?grp(-c.b,c.c):'';EF.ac=Object.keys(A).find(i=>!A[i].lim&&A[i].c===c.c)||''}
+function cardPick(){const c=A[EF.to];EF.amt=c.b<0?grp(cardDue(EF.to),c.c):'';EF.ac=Object.keys(A).find(i=>!A[i].lim&&A[i].c===c.c)||''}
 function drawForm(){
  const e=EF,t=e.t,x=A[e.ac],y=A[e.to],c=(t==='Card payment'?y:x)?.c||'INR',sg=q=>q==='USD'?'$':'₹';
  const txt=(l,n,ph='',o='')=>`<label class="field">${l}<input name="${n}" value="${esc(e[n])}" placeholder="${ph}" autocomplete="off" maxlength="80" ${o}></label>`,num=(l,n,q,o='')=>`<label class="field">${l} (${sg(q)})<input name="${n}" ${MONEY} data-cur="${q}" value="${esc(e[n])}" ${o}></label>`,dt=`<label class="field">Date<input name="date" type="date" value="${e.date}" max="${TODAYISO}" required></label>`;

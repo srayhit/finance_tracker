@@ -4,12 +4,13 @@
 /* open: the lists on screen match the stored ledger. Until then nothing may be saved from them. */
 const S={open:false,key:null,header:null,doc:null,version:0,seen:null,dev:'',me:'',look:'calm',lock:15,client:'',stay:false,last:0,saving:Promise.resolve()};
 const START={cats:structuredClone(CATS),fixed:[...FIXED],schemes:SCHEMES.length};
-let SEQ=0;const seq=o=>o.sq??=SEQ=Math.max(SEQ+1,Date.now());
+/* The Google calendar that holds the reminders, if they are on. Shared by every device. */
+let CALID='';let SEQ=0;const seq=o=>o.sq??=SEQ=Math.max(SEQ+1,Date.now());
 
 function pack(){
  const m=new Map(),idOf=(o,p)=>o.id??=uid(p),put=(kind,id,o,skip=[],more={})=>{seq(o);const r={...more};for(const k of Object.keys(o))if(k!=='id'&&!skip.includes(k)&&o[k]!==undefined&&o[k]!==null)r[k]=o[k];m.set(kind+'/'+id,r)};
  shownNames();
- m.set('set/main',{tax:MYTAX,fixed:[...FIXED],...(RATE?{rate:RATE,rateAt:RATEAT}:{})});
+ m.set('set/main',{tax:MYTAX,fixed:[...FIXED],...(CALID?{cal:CALID}:{}),...(RATE?{rate:RATE,rateAt:RATEAT}:{})});
  PEOPLE.forEach(p=>put('person',p.id,p));
  for(const id of Object.getOwnPropertyNames(A))put('account',id,A[id],['n'],CLOSED.includes(id)?{closed:1}:{});
  H.forEach(h=>{put('holding',h.id,h,['tr']);h.tr.forEach(t=>put('trade',idOf(t,'b'),t,['g','held'],{h:h.id}))});
@@ -32,7 +33,7 @@ function pack(){
 function unpack(m){
  const by={};for(const[key,r]of m){const i=key.indexOf('/');(by[key.slice(0,i)]??=[]).push({id:key.slice(i+1),...structuredClone(r)})}
  const all=k=>(by[k]||[]).sort((a,b)=>(a.sq||0)-(b.sq||0)||(a.id<b.id?-1:1)),fill=(l,x)=>l.splice(0,l.length,...x),map=k=>new Map((by[k]||[]).map(x=>[x.id,x]));
- const set=by.set?.[0]||{};RATE=set.rate||0;RATEAT=set.rateAt||'';MYTAX=set.tax??20;fill(FIXED,set.fixed||START.fixed);
+ const set=by.set?.[0]||{};RATE=set.rate||0;RATEAT=set.rateAt||'';CALID=set.cal||'';MYTAX=set.tax??20;fill(FIXED,set.fixed||START.fixed);
  fill(PEOPLE,all('person'));
  Object.getOwnPropertyNames(A).forEach(i=>delete A[i]);CLOSED.length=0;
  all('account').forEach(({id,closed,...a})=>{A[id]={...a,n:a.nm,b:c2r(a.b||0)};delete A[id].nm;if(closed)CLOSED.push(id)});

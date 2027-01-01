@@ -7,8 +7,12 @@ export const api = {
   drive: 'https://www.googleapis.com/drive/v3',
   upload: 'https://www.googleapis.com/upload/drive/v3',
   sheets: 'https://sheets.googleapis.com/v4/spreadsheets',
+  calendar: 'https://www.googleapis.com/calendar/v3',
 };
 export const SCOPE = 'https://www.googleapis.com/auth/drive.file';
+
+/** Only asked for when reminders are on. It reaches calendars this app made, and no others. */
+export const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar.app.created';
 
 export class SignInNeeded extends Error {}
 export class GoogleError extends Error {
@@ -21,12 +25,14 @@ export class GoogleError extends Error {
 }
 
 export const isClientId = (s: string): boolean => /^[\w-]+\.apps\.googleusercontent\.com$/.test(s);
-export const signInUrl = (clientId: string, redirect: string, state: string): string =>
-  `${api.auth}?${new URLSearchParams({ client_id: clientId, redirect_uri: redirect, response_type: 'token', scope: SCOPE, state, include_granted_scopes: 'false' })}`;
+export const signInUrl = (clientId: string, redirect: string, state: string, calendar = false): string =>
+  `${api.auth}?${new URLSearchParams({ client_id: clientId, redirect_uri: redirect, response_type: 'token', scope: calendar ? `${SCOPE} ${CALENDAR_SCOPE}` : SCOPE, state, include_granted_scopes: 'false' })}`;
 
 export interface Token {
   token: string;
   until: number;
+  /** Set when reminders were allowed too. */
+  calendar?: true;
 }
 /** Reads what Google sent back. The state must match, so another site can't slip in its own account. */
 export function readSignIn(hash: string, state: string, now: number): Token | { error: string } {
@@ -34,8 +40,9 @@ export function readSignIn(hash: string, state: string, now: number): Token | { 
   if (!state || p.get('state') !== state) return { error: 'That sign-in didn’t start here. Try again.' };
   const token = p.get('access_token');
   if (!token) return { error: p.get('error') === 'access_denied' ? 'Google access wasn’t allowed.' : 'Google sign-in didn’t finish. Try again.' };
-  if (!(p.get('scope') ?? '').split(' ').includes(SCOPE)) return { error: 'Tick the Google Drive box when Google asks, then try again.' };
-  return { token, until: now + (Number(p.get('expires_in')) - 60) * 1000 };
+  const scopes = (p.get('scope') ?? '').split(' ');
+  if (!scopes.includes(SCOPE)) return { error: 'Tick the Google Drive box when Google asks, then try again.' };
+  return { token, until: now + (Number(p.get('expires_in')) - 60) * 1000, ...(scopes.includes(CALENDAR_SCOPE) ? { calendar: true as const } : {}) };
 }
 
 async function call(token: string, url: string, init: RequestInit = {}): Promise<Response> {
@@ -155,4 +162,66 @@ export async function askPrices(token: string, id: string, tickers: readonly str
     if (safe.every((_, j) => typeof rows[j]?.[1] === 'number' || String(rows[j]?.[1] ?? '').startsWith('#'))) break;
   }
   return safe.map((_, j) => (typeof rows[j]?.[1] === 'number' && (rows[j]?.[1] as number) > 0 ? (rows[j]?.[1] as number) : null));
+}
+
+/* --- Calendar --- */
+export interface Reminder {
+  /** What it is for, such as r:abc. One event each. */
+  key: string;
+  title: string;
+  date: string;
+  /** How it repeats, as a calendar rule. */
+  rule?: string;
+}
+interface CalendarEvent {
+  id: string;
+  extendedProperties?: { private?: Record<string, string> };
+}
+export const createCalendar = async (token: string, timeZone: string): Promise<string> =>
+  ((await (await call(token, `${api.calendar}/calendars`, asJson('POST', { summary: 'LedgerLab', timeZone }))).json()) as { id: string }).id;
+export const deleteCalendar = async (token: string, id: string): Promise<void> => {
+  await call(token, `${api.calendar}/calendars/${encodeURIComponent(id)}`, { method: 'DELETE' });
+};
+/**
+ * Makes the calendar match the list: adds, moves and removes only what differs.
+ * Events are at 9 in the morning, with one alert then and one a day before.
+ */
+export async function syncCalendar(token: string, id: string, want: readonly Reminder[], timeZone: string): Promise<number> {
+  const base = `${api.calendar}/calendars/${encodeURIComponent(id)}/events`;
+  const have: CalendarEvent[] = [];
+  let page = '';
+  do {
+    const r = (await (await call(token, `${base}?${new URLSearchParams({ maxResults: '2500', ...(page ? { pageToken: page } : {}) })}`)).json()) as { items?: CalendarEvent[]; nextPageToken?: string };
+    have.push(...(r.items ?? []));
+    page = r.nextPageToken ?? '';
+  } while (page);
+  const left = new Map(want.map((w) => [w.key, w]));
+  let changes = 0;
+  const body = (w: Reminder) => ({
+    summary: w.title,
+    description: 'From LedgerLab. Mark it paid there.',
+    start: { dateTime: `${w.date}T09:00:00`, timeZone },
+    end: { dateTime: `${w.date}T09:15:00`, timeZone },
+    recurrence: w.rule ? [`RRULE:${w.rule}`] : [],
+    transparency: 'transparent',
+    visibility: 'private',
+    reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 0 }, { method: 'popup', minutes: 1440 }] },
+    extendedProperties: { private: { key: w.key, is: JSON.stringify([w.title, w.date, w.rule ?? '']) } },
+  });
+  for (const event of have) {
+    const mark = event.extendedProperties?.private;
+    if (!mark?.key) continue; // not ours
+    const w = left.get(mark.key);
+    left.delete(mark.key);
+    const url = `${base}/${encodeURIComponent(event.id)}`;
+    if (!w) await call(token, url, { method: 'DELETE' });
+    else if (mark.is !== JSON.stringify([w.title, w.date, w.rule ?? ''])) await call(token, url, asJson('PUT', body(w)));
+    else continue;
+    changes++;
+  }
+  for (const w of left.values()) {
+    await call(token, base, asJson('POST', body(w)));
+    changes++;
+  }
+  return changes;
 }
