@@ -82,6 +82,7 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 | Gemini | Only what you paste there yourself: the names of your cards. Never amounts |
 | `api.frankfurter.dev` | A request for the whole US dollar rate table. Nothing about you |
 | `api.mfapi.in` | The fund name you search for, and the codes of funds you hold when you refresh prices |
+| `mf.captnemo.in` | The public ID (ISIN) of each fund you hold, when you refresh prices |
 
 Each service also sees your internet address, as any website does.
 

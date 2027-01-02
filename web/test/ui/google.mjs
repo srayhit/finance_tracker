@@ -75,7 +75,7 @@ export function fakeGoogle() {
     if (what === 'batchGet') return json({ valueRanges: q.getAll('ranges').map((r) => ({ values: tabs[name(r)].rows.map((row) => { const c = [...row]; while (c.length && c.at(-1) === '') c.pop(); return c; }) })) });
     const tab = tabs[name(decodeURIComponent(what).replace(/:clear$/, ''))];
     if (what.endsWith(':clear')) { tab.rows = []; return json({}); }
-    if (req.method === 'PUT') { tab.rows = read().values.map(([t]) => [t, t === 'NSE:INFY' ? 1700.5 : '#N/A']); return json({}); }
+    if (req.method === 'PUT') { tab.rows = read().values.map(([t]) => [t, t === 'NSE:INFY' ? 1700.5 : t === 'VOO' ? 'Loading...' : '#N/A']); return json({}); }
     throw Error('unknown call ' + req.method + ' ' + path);
   }
   return g;

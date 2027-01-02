@@ -16,7 +16,7 @@ const CSP = [
   "img-src 'self' data:",
   "manifest-src 'self'",
   "worker-src 'self'",
-  "connect-src 'self' https://www.googleapis.com https://sheets.googleapis.com https://api.frankfurter.dev https://api.mfapi.in",
+  "connect-src 'self' https://www.googleapis.com https://sheets.googleapis.com https://api.frankfurter.dev https://api.mfapi.in https://mf.captnemo.in",
   "base-uri 'none'",
   "form-action 'none'",
 ].join('; ');

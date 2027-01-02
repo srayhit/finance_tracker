@@ -107,22 +107,54 @@ document.addEventListener('click',e=>{
  else if('cidclear'in d){S.client='';S.token=null;sessionStorage.removeItem('ll-token');keepMeta();go('drive');drawSync()}});
 
 /* ---------- prices and the dollar rate ---------- */
-const getJson=async u=>{const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15e3)});if(!r.ok)throw Error('That service didn’t answer. Try again later.');return r.json()};
+const getJson=async(u,wait=15e3)=>{const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(wait)});if(!r.ok)throw Error('That service didn’t answer. Try again later.');return r.json()};
 /* The whole table is fetched, so the service can't tell which currencies you use. */
 async function getRate(){const r=(await getJson('https://api.frankfurter.dev/v2/rates?base=USD')).find(x=>x.quote==='INR');if(!(r?.rate>20&&r.rate<500))throw Error('The dollar rate looked wrong, so it wasn’t used.');RATE=c2r(r.rate);RATEAT=r.date>TODAYISO?TODAYISO:r.date;recalc();await commit()}
 /* Once a day, when the app opens. A rate you typed today is kept. */
 function freshRate(){if(navigator.onLine&&RATEAT<TODAYISO)getRate().then(()=>{if(!busy())go(page)}).catch(()=>{})}
 const rateCard=()=>card(RATE?'s4':'','Dollar rate',`<p class="val">${RATE?inr(RATE,2):'Not set'}</p><p class="sub">${RATE?'for 1 US dollar, '+short(RATEAT):'Only needed for dollar accounts'}</p><div class="pills" style="margin-top:12px"><button class="btn small" data-rateget>Update</button><button class="btn small" data-ratetype>Type it</button></div>`);
-const fundPrice=async code=>{const r=await getJson('https://api.mfapi.in/mf/'+encodeURIComponent(code)+'/latest'),x=r.data?.[0],[d,m,y]=(x?.date||'').split('-');if(!(+x?.nav>0))throw Error('That fund has no price yet.');return{px:+x.nav,at:'NAV, '+short(`${y}-${m}-${d}`)}};
+/* mfapi.in knows every fund by name. It leaves out the header that lets a web page read its answer when the
+   answer comes from its cache, so each request carries a value that changes. Fresh answers are quick or never come. */
+async function fundApi(path,q={}){for(let i=1;;i++)try{return await getJson('https://api.mfapi.in/mf/'+path+'?'+new URLSearchParams({...q,t:Date.now()+'-'+i}),4e3)}catch(e){if(i>=5)throw e}}
+class NoPrice extends Error{}
+const navOf=(nav,d)=>+nav>0&&/^\d{4}-\d\d-\d\d$/.test(d)?{px:+nav,d}:null,isIsin=s=>/^INF[A-Z0-9]{9}$/.test(s||'');
+async function navByCode(code){const r=await fundApi(encodeURIComponent(code)+'/latest'),x=r.data?.[0],i=r.meta?.isin_growth||r.meta?.isin_div_reinvestment;return{p:navOf(x?.nav,(x?.date||'').split('-').reverse().join('-')),isin:isIsin(i)?i:''}}
+async function navByIsin(isin){const r=await getJson('https://mf.captnemo.in/nav/'+isin,1e4);return r.ISIN===isin?navOf(r.nav,r.date):null}
+/* mf.captnemo.in has newer prices but only knows a fund's ISIN, which mfapi.in gives once and we then keep. */
+async function fundPrice({code,isin}){
+ let p=null,err=null;const ask=async()=>{try{const r=await navByCode(code);isin=r.isin||isin;return r.p}catch(e){err=e;return null}},better=q=>{if(q&&(!p||q.d>p.d))p=q};
+ if(!isIsin(isin)){isin='';better(await ask())}
+ if(isin)try{better(await navByIsin(isin))}catch(e){err=e;if(!p)better(await ask())}
+ if(!p)throw err||new NoPrice('No price is listed for this fund. Type it instead.');
+ return{px:p.px,at:'NAV, '+short(p.d),...(isin?{isin}:{})}}
 let fundAt,fundAsk='';
-document.addEventListener('input',e=>{if(e.target.dataset.tr!=='find')return;const q=e.target.value.trim();clearTimeout(fundAt);if(q.length<3||!navigator.onLine)return;fundAt=setTimeout(async()=>{fundAsk=q;try{const l=await getJson('https://api.mfapi.in/mf/search?q='+encodeURIComponent(q));if(fundAsk!==q||page!=='trade')return;l.slice(0,40).forEach(f=>{const code=String(f.schemeCode);if(!CATALOG.some(x=>x.code===code))CATALOG.push({code,sym:'',n:clean(f.schemeName),ex:'Mutual fund',t:'Mutual fund',c:'INR',px:0,u:'units',at:''})});if($('#tres'))$('#tres').innerHTML=results()}catch(err){}},500)});
-async function pickFound(x){TR.pick={...x};setInst(TR.pick);go('trade');if(x.code&&!x.px)try{Object.assign(x,await fundPrice(x.code));if(TR.pick?.code===x.code&&page==='trade'){Object.assign(TR.pick,{px:x.px,at:x.at});if(!TR.p){TR.p=grp(x.px.toFixed(2),x.c);go('trade')}}}catch(e){}}
-/* Funds come from mfapi.in. Shares and ETFs are worked out by your own Google Sheet. Typing a price always works. */
+document.addEventListener('input',e=>{if(e.target.dataset.tr!=='find')return;const q=e.target.value.trim();clearTimeout(fundAt);if(q.length<3||!navigator.onLine)return;fundAt=setTimeout(async()=>{fundAsk=q;try{const l=await fundApi('search',{q});if(fundAsk!==q||page!=='trade')return;l.slice(0,40).forEach(f=>{const code=String(f.schemeCode);if(!CATALOG.some(x=>x.code===code))CATALOG.push({code,sym:'',n:clean(f.schemeName),ex:'Mutual fund',t:'Mutual fund',c:'INR',px:0,u:'units',at:''})});if($('#tres'))$('#tres').innerHTML=results()}catch(err){}},500)});
+async function pickFound(x){TR.pick={...x};setInst(TR.pick);go('trade');if(x.code&&!x.px)try{Object.assign(x,await fundPrice(x));if(TR.pick?.code===x.code&&page==='trade'){Object.assign(TR.pick,{px:x.px,at:x.at,...(x.isin?{isin:x.isin}:{})});if(!TR.p){TR.p=grp(x.px.toFixed(2),x.c);go('trade')}}}catch(e){}}
+/* Funds come from two free public lists. Shares and ETFs are worked out by your own Google Sheet. Typing a price always works.
+   Anything that can't be updated is listed with the reason. */
+let pricing=false;
 async function refreshPrices(){
- const l=active().filter(h=>!h.manual),funds=l.filter(h=>h.code),shares=l.filter(h=>!h.code&&h.sym&&h.t!=='Mutual fund');let n=0;if(!l.length)return toast('Nothing to look up. Gold and property prices are typed in');toast('Looking up prices…');
- await Promise.all(funds.map(async h=>{try{Object.assign(h,await fundPrice(h.code));n++}catch(e){}}));
- if(shares.length&&sheetId&&haveToken())try{const r=await Core.askPrices(S.token.token,sheetId,shares.map(h=>h.ex==='NSE'||h.ex==='BSE'?h.ex+':'+h.sym:h.sym),()=>new Promise(r=>setTimeout(r,2500)));r.forEach((p,i)=>{if(p){shares[i].px=p;shares[i].at=short(TODAYISO)+', '+new Date().toTimeString().slice(0,5);n++}})}catch(e){console.error(e)}
- recalc();await commit();if(!busy())go(page);const miss=l.length-n;toast(`${n} price${n===1?'':'s'} updated${miss?`. ${miss} need${miss===1?'s':''} a price typed${shares.length&&!sheetId?', or a Google Sheet on the Sync page':''}`:''}`)}
+ const l=active().filter(h=>!h.manual),funds=l.filter(h=>h.code),shares=l.filter(h=>!h.code&&h.sym&&h.t!=='Mutual fund'),why=new Map();
+ if(pricing)return;if(!l.length)return toast('Nothing to look up. Gold and property prices are typed in');if(!navigator.onLine)return toast('You’re offline. Connect to the internet, then try again');
+ pricing=true;toast('Looking up prices…');
+ try{
+  l.forEach(h=>{if(!funds.includes(h)&&!shares.includes(h))why.set(h,'This one has no code to look up. Type its price.')});
+  await Promise.all([
+   sharePrices(shares,why).catch(e=>{if(!(e instanceof Core.SignInNeeded))console.error(e);shares.forEach(h=>why.set(h,sayError(e)))}),
+   ...funds.map(async h=>{try{Object.assign(h,await fundPrice(h))}catch(e){why.set(h,e instanceof NoPrice?e.message:'The free fund price services didn’t answer. Try again in a few minutes.')}})]);
+  recalc();await commit();if(busy())return toast(`${l.length-why.size} of ${l.length} prices updated`);go(page);
+  const n=l.length-why.size;if(!why.size)return toast(`${n} price${n===1?'':'s'} updated`);
+  $('#dlg').innerHTML=`<h1>${n?`${n} of ${l.length} prices updated`:'No prices updated'}</h1><p class="sub" style="margin:4px 0 12px">These keep the price they had. You can open one and choose Type a price.</p>${l.filter(h=>why.has(h)).map(h=>`<div class="row"><span class="g"><b>${esc(h.sym||h.n)}</b><span class="sub block">${esc(why.get(h))}</span></span></div>`).join('')}${closeRow}`;$('#dlg').showModal()
+ }finally{pricing=false}}
+async function sharePrices(shares,why){
+ if(!shares.length)return;const all=t=>shares.forEach(h=>why.set(h,t));
+ if(!S.client||!S.last)return all('Share prices come through your Google Sheet. Set up Google Drive on the Sync page first.');
+ /* The sign-in lasts an hour. Signing in opens a window, so it has to come straight from the tap. */
+ if(!haveToken()){await signIn();drawSync()}
+ /* After opening the app the Sheet isn't known until the first sync. */
+ const id=sheetId||(await Core.listFiles(S.token.token)).find(f=>f.appProperties?.kind==='sheet')?.id;if(!id)return all('Share prices come through your Google Sheet. Create one on the Sync page first.');
+ const got=await Core.askPrices(S.token.token,id,shares.map(h=>({BSE:'BOM:',NSE:'NSE:'}[h.ex]||'')+h.sym),()=>new Promise(r=>setTimeout(r,2500)));
+ got.forEach((p,i)=>{const h=shares[i];if(typeof p==='number'){h.px=p;h.at=short(TODAYISO)+', '+new Date().toTimeString().slice(0,5)}else why.set(h,p==='waiting'?'Google is still working it out. Try again in a minute.':'Google Finance has no price for this ticker. Check the ticker, or type the price.')})}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('rateget'in d){b.disabled=true;getRate().then(()=>{go(page);toast('Dollar rate updated')}).catch(err=>{b.disabled=false;toast(sayError(err))})}

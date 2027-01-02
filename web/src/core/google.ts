@@ -153,8 +153,8 @@ export async function readSheet(token: string, id: string, titles: readonly stri
   const r = (await (await call(token, `${api.sheets}/${id}/values:batchGet?${query}`)).json()) as { valueRanges: { values?: Cell[][] }[] };
   return titles.map((_, i) => r.valueRanges[i]?.values ?? []);
 }
-/** Google's own price formula, worked out inside the person's own Sheet. */
-export async function askPrices(token: string, id: string, tickers: readonly string[], wait: () => Promise<void>): Promise<(number | null)[]> {
+/** Google's own price formula, worked out inside the person's own Sheet. 'waiting': it hasn't finished. null: it has no price. */
+export async function askPrices(token: string, id: string, tickers: readonly string[], wait: () => Promise<void>): Promise<(number | 'waiting' | null)[]> {
   const range = `${quote('Prices')}!A1`;
   const safe = tickers.map((t) => t.replace(/[^\w:.&-]/g, ''));
   await call(token, `${api.sheets}/${id}/values/${encodeURIComponent(quote('Prices'))}:clear`, asJson('POST', {}));
@@ -165,7 +165,10 @@ export async function askPrices(token: string, id: string, tickers: readonly str
     rows = (await readSheet(token, id, ['Prices']))[0] ?? [];
     if (safe.every((_, j) => typeof rows[j]?.[1] === 'number' || String(rows[j]?.[1] ?? '').startsWith('#'))) break;
   }
-  return safe.map((_, j) => (typeof rows[j]?.[1] === 'number' && (rows[j]?.[1] as number) > 0 ? (rows[j]?.[1] as number) : null));
+  return safe.map((_, j) => {
+    const x = rows[j]?.[1];
+    return typeof x === 'number' && x > 0 ? x : x === undefined || /^loading/i.test(String(x)) ? 'waiting' : null;
+  });
 }
 
 /* --- Calendar --- */
