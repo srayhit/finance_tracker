@@ -165,7 +165,7 @@ function saveRen(f){
 
  else if(o.k==='i'){if(regTaken(n,o.x,to))return used();T.forEach(t=>{if(t.key==='i:'+o.x.id&&t.n===old)t.n=n});o.x.n=n}
  else{
-  if(nameTaken(n,o.x,to))return used();if(f.lim){const day=+f.day.value,lim=N(f.lim.value);if(!(lim>0))return oops('Enter the credit limit.');if(!(day>=1&&day<=31))return oops('Enter a day from 1 to 31.');if(day!==o.x.day){const m=new Date(Date.UTC(+o.x.next.slice(0,4),+o.x.next.slice(5,7),0)).getUTCDate();o.x.next=o.x.next.slice(0,8)+two(Math.min(day,m));o.x.day=day;if(o.x.next<TODAYISO)goNext({...o.x,rep:'Monthly'},o.x)}o.x.lim=lim}o.x.n=n;followName(old,n)}
+  if(nameTaken(n,o.x,to))return used();if(f.lim){const day=+f.day.value,lim=N(f.lim.value);if(!(lim>0))return oops('Enter the credit limit.');if(!(day>=1&&day<=31))return oops('Enter a day from 1 to 31.');if(day!==o.x.day){const m=new Date(Date.UTC(+o.x.next.slice(0,4),+o.x.next.slice(5,7),0)).getUTCDate();o.x.next=o.x.next.slice(0,8)+two(Math.min(day,m));o.x.day=day;if(o.x.next<TODAYISO)goNext({...o.x,rep:'Monthly'},o.x)}o.x.lim=lim;o.x.bank=Core.redact(clean(f.bank.value),40)}o.x.n=n;followName(old,n)}
  if(f.o&&f.o.value!==own(o.x)){const was=own(o.x),now=f.o.value;o.x.o=now;
   /* An account given to another person by correction: entries that were labelled for the old owner follow. */
   if(o.k==='a'&&was!=='hh'&&now!=='hh'){const id=f.dataset.key.slice(2);[...T,...REG].forEach(t=>{if(t.ac===id&&t.w===was)t.w=now})}

@@ -73,7 +73,7 @@ function openSell(id){const t=THINGS.find(x=>x.id===id);dialog('Sell '+esc(t.n),
 function saveSell(f){const t=THINGS.find(x=>x.id===f.dataset.id),a=N(f.a.value);if(!(a>0))return oops('Enter the amount.');if(f.d.value>TODAYISO||f.d.value<t.d)return oops('Check the date.');keep(()=>{put(f.ac.value,a);THINGS.splice(THINGS.indexOf(t),1);post(f.d.value,'Sold '+t.n,'Transfer','Vehicle sold',a,f.ac.value,'move',{sold:t})});$('#dlg').close();go(page);toast(t.n+' sold')}
 function renExtra(k,id){
  const bar=$('#nf > div:last-child'),b=t=>bar.insertAdjacentHTML('afterbegin',`<button type="button" class="btn" style="margin-right:auto" data-drop="${k}:${id}">${t}</button>`),a=A[id];
- if(k==='a'){b('Close account');if(a.lim)$('#nf .field').insertAdjacentHTML('afterend',`<div class="form" style="margin-top:12px">${mfield('Credit limit','lim',a.lim,a.c,'required')}<label class="field">Payment due day (1–31)<input name="day" type="number" min="1" max="31" value="${a.day}" required></label></div>`)}
+ if(k==='a'){b('Close account');if(a.lim)$('#nf .field').insertAdjacentHTML('afterend',`<div class="form" style="margin-top:12px">${mfield('Credit limit','lim',a.lim,a.c,'required')}<label class="field">Payment due day (1–31)<input name="day" type="number" min="1" max="31" value="${a.day}" required></label>${inp('Bank (optional)','bank',`value="${esc(a.bank||'')}" maxlength="40"`)}</div>`)}
  if(k==='l')b('Remove loan');if(k==='t')b('Remove');if(k==='i')b('Stop it')}
 function dropItem(s){
  const[k,id]=[s[0],s.slice(2)];if(k==='a')return openClose(id);

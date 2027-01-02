@@ -10,10 +10,14 @@ function cashflow(){
  s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${avg.map((v,i)=>v===null?'':`${50+i*bw+bw/2+11},${y(v)}`).join(' ')}"/>`;
  M.forEach((m,i)=>s+=hit(50+i*bw,10,bw,195,`${m}\nIn ${inr(inc[i])}\nOut ${inr(Math.round(out[i]))}${avg[i]?`\n3-month average ${inr(Math.round(avg[i]))}`:''}`));
  return `<div class="legend"><span><i style="background:var(--c1)"></i>In</span><span><i style="background:var(--c2)"></i>Out</span><span><i style="background:var(--ink);height:3px;vertical-align:4px"></i>3-month average out</span></div><svg class="plot" viewBox="0 0 ${W} 230" role="img" aria-label="Money in and out by month">${s}</svg><p class="sub">* ${monthName(NOWYM)} so far, in rupees</p>`+tbl(['Month','In','Out'],M.map((m,i)=>[m,inr(inc[i]),inr(Math.round(out[i]))]))}
+/* Labels for a scale. When the amounts are close together, enough decimals are shown to tell them apart. */
+function ticks(l){
+ const sign=(v,t)=>(v<0&&!/^0/.test(t)?'−':'')+t,top=Math.max(...l.map(Math.abs)),[by,u]=top>=1e5?[1e5,'L']:top>=1000?[1000,'K']:[1,''];let out=l.map(v=>sign(v,k(Math.abs(v))));
+ for(let d=1;d<5&&new Set(out).size<l.length;d++)out=l.map(v=>sign(v,(Math.abs(v)/by).toFixed(d)+u));return out}
 function line(vals,labels,o={}){
- const W=560,h=o.h||190,b=h-26,mn=o.min??Math.min(...vals)*.985,mx=o.max??Math.max(...vals)*1.01,step=(W-62)/Math.max(1,vals.length-1),x=i=>46+i*step,y=v=>b-(v-mn)/(mx-mn)*(b-14);
+ const W=560,h=o.h||190,b=h-26,mn=o.min??Math.min(...vals)*.985,mx=o.max??Math.max(...vals)*1.01,step=(W-62)/Math.max(1,vals.length-1),x=i=>46+i*step,y=v=>b-(v-mn)/(mx-mn||1)*(b-14),tk=ticks([0,1,2].map(i=>mn+(mx-mn)*i/2));
  const p=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');let s='';
- for(let i=0;i<3;i++){const v=mn+(mx-mn)*i/2;s+=`<line x1="46" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#E4D9C4"/><text x="40" y="${y(v)+4}" text-anchor="end">${k(v)}</text>`}
+ for(let i=0;i<3;i++){const v=mn+(mx-mn)*i/2;s+=`<line x1="46" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#E4D9C4"/><text x="40" y="${y(v)+4}" text-anchor="end">${tk[i]}</text>`}
  if(o.ideal)s+=`<polyline points="${o.ideal.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
  s+=`<polygon points="${x(0)},${b} ${p} ${x(vals.length-1)},${b}" fill="var(--c1)" opacity=".1"/><polyline points="${p}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(vals.length-1)}" cy="${y(vals.at(-1))}" r="5" fill="var(--c1)" stroke="#fff" stroke-width="2"/>`;
  const every=Math.ceil(labels.length/7);

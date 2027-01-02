@@ -2,6 +2,7 @@
 export { CategoryBook } from '../domain/categories.ts';
 export { redact } from '../domain/privacy.ts';
 export { parseQuickEntry } from '../domain/quickEntry.ts';
+export { noRewards, pointWorth, readRewards, REWARD_ON, rewardName, rewardPrompt } from '../domain/rewards.ts';
 export { learn } from '../domain/suggest.ts';
 export * from './crdt.ts';
 export * from './google.ts';

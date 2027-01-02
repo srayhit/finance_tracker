@@ -61,6 +61,11 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 ## Good to know
 
 - Google sign-in lasts about an hour. After that, tap **Sync** to sign in again. Everything keeps working and saving without it.
+- **Explore** shows what is inside your savings, debt, income and spending, and a forecast. Until there is a full month of entries, it asks what you usually spend.
+- **What changed** in Explore compares savings and debt with the end of an earlier month, and income, spending and card use with the same days of it. Balances are recorded monthly while you use the app, so the first comparison appears in your second month.
+- Money set aside in **Goals** is only a label. Nothing moves in your bank.
+- **Goals > Cards and points** writes a question for you to paste into Gemini, then reads the answer you paste back. LedgerLab never contacts an AI itself. The answer can be wrong, so check it before saving.
+- After an update, open and update LedgerLab on every device before adding goals. An older version can't show them.
 - Give a card its statement day (**Accounts > Set statement day**) to see what's due now apart from what you've bought since.
 - There is no way to reset a passphrase without the recovery key.
 - Keep an encrypted backup (**Settings > Download backup**), and keep it somewhere other than your phone.
@@ -73,6 +78,7 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 |---|---|
 | Your Google Drive | Encrypted files, and the readable Sheet if you make one |
 | Your Google Calendar | Only if you turn on reminders: names and due dates, not encrypted. Never amounts |
+| Gemini | Only what you paste there yourself: the names of your cards. Never amounts |
 | `api.frankfurter.dev` | A request for the whole US dollar rate table. Nothing about you |
 | `api.mfapi.in` | The fund name you search for, and the codes of funds you hold when you refresh prices |
 

@@ -10,7 +10,7 @@ let CALID='';let SEQ=0;const seq=o=>o.sq??=SEQ=Math.max(SEQ+1,Date.now());
 function pack(){
  const m=new Map(),idOf=(o,p)=>o.id??=uid(p),put=(kind,id,o,skip=[],more={})=>{seq(o);const r={...more};for(const k of Object.keys(o))if(k!=='id'&&!skip.includes(k)&&o[k]!==undefined&&o[k]!==null)r[k]=o[k];m.set(kind+'/'+id,r)};
  shownNames();
- m.set('set/main',{tax:MYTAX,fixed:[...FIXED],...(CALID?{cal:CALID}:{}),...(RATE?{rate:RATE,rateAt:RATEAT}:{})});
+ m.set('set/main',{tax:MYTAX,fixed:[...FIXED],...(CALID?{cal:CALID}:{}),...(HAB.cap?{cap:HAB.cap}:{}),...(HAB.aim?{aim:HAB.aim}:{}),...(FC.every!==null?{every:FC.every}:{}),...(FC.grow?{grow:FC.grow}:{}),...(RATE?{rate:RATE,rateAt:RATEAT}:{})});
  PEOPLE.forEach(p=>put('person',p.id,p));
  for(const id of Object.getOwnPropertyNames(A))put('account',id,A[id],['n'],CLOSED.includes(id)?{closed:1}:{});
  H.forEach(h=>{put('holding',h.id,h,['tr']);h.tr.forEach(t=>put('trade',idOf(t,'b'),t,['g','held'],{h:h.id}))});
@@ -18,6 +18,8 @@ function pack(){
  THINGS.forEach(t=>put('thing',t.id,t));
  LOANS.forEach(l=>put('loan',l.id,l,['emis','intLeft','decInt']));
  REG.forEach(r=>put('regular',r.id,r));INS.forEach(i=>put('insurance',i.id,i));BUD.forEach(b=>put('budget',b.id,b,['lvl']));
+ GOALS.forEach(g=>put('goal',g.id,g));IDEAS.forEach(x=>put('idea',x.id,x));
+ for(const id in CR)if(A[id]){const{name,ok,use,...r}=CR[id];m.set('rule/'+id,{name,ok,use,...(r.at?{r}:{})})}
  const move=x=>{if(!m.has('move/'+idOf(x,'m')))put('move',x.id,x);return x.id};
  MOV.forEach(move);PEND.forEach(p=>m.set('pending/'+p.id,{m:move(p.m),sq:seq(p)}));
  const gone=x=>{if(!m.has('thing/'+x.id))put('thing',x.id,x,[],{gone:1});return x.id};
@@ -33,7 +35,7 @@ function pack(){
 function unpack(m){
  const by={};for(const[key,r]of m){const i=key.indexOf('/');(by[key.slice(0,i)]??=[]).push({id:key.slice(i+1),...structuredClone(r)})}
  const all=k=>(by[k]||[]).sort((a,b)=>(a.sq||0)-(b.sq||0)||(a.id<b.id?-1:1)),fill=(l,x)=>l.splice(0,l.length,...x),map=k=>new Map((by[k]||[]).map(x=>[x.id,x]));
- const set=by.set?.[0]||{};RATE=set.rate||0;RATEAT=set.rateAt||'';CALID=set.cal||'';MYTAX=set.tax??20;fill(FIXED,set.fixed||START.fixed);
+ const set=by.set?.[0]||{};RATE=set.rate||0;RATEAT=set.rateAt||'';CALID=set.cal||'';HAB.cap=set.cap||0;HAB.aim=set.aim||0;FC.every=set.every??null;FC.grow=set.grow||0;MYTAX=set.tax??20;fill(FIXED,set.fixed||START.fixed);
  fill(PEOPLE,all('person'));
  Object.getOwnPropertyNames(A).forEach(i=>delete A[i]);CLOSED.length=0;
  all('account').forEach(({id,closed,...a})=>{A[id]={...a,n:a.nm,b:c2r(a.b||0)};delete A[id].nm;if(closed)CLOSED.push(id)});
@@ -44,6 +46,8 @@ function unpack(m){
  const things=map('thing');fill(THINGS,all('thing').filter(t=>!t.gone));things.forEach(t=>delete t.gone);
  fill(LOANS,all('loan').map(l=>{l.left=Math.max(0,c2r(l.left||0));const R=l.left>.005?sched(l.left,l.r,l.E)?.rows||[]:[];return{...l,paid:l.paid||0,adv:l.adv||0,intPaid:c2r(l.intPaid||0),emis:R.length,intLeft:sum(R,x=>x[0]),decInt:0}}));
  fill(REG,all('regular'));fill(INS,all('insurance'));fill(BUD,all('budget'));
+ fill(GOALS,all('goal').map(g=>({...g,set:Math.max(0,c2r(g.set||0))})));fill(IDEAS,all('idea'));
+ for(const k in CR)delete CR[k];(by.rule||[]).forEach(({id,r,...x})=>CR[id]={...blankRule(),...r,...x});
  const moves=map('move');fill(MOV,all('move'));fill(PEND,all('pending').filter(p=>moves.has(p.m)).map(p=>({...moves.get(p.m),m:moves.get(p.m),id:p.id,sq:p.sq})));
  const entries=map('entry');
  fill(T,all('entry').filter(t=>Object.prototype.hasOwnProperty.call(A,t.ac)).map(t=>{
@@ -65,7 +69,7 @@ const meta=()=>({version:S.version,seen:S.seen,dev:S.dev,me:ME||S.me,look:S.look
 const keepMeta=()=>Core.save({meta:meta()});
 async function persist(){const data=await Core.seal(S.key,S.header.id,S.doc);await Core.save({header:S.header,data,meta:meta(),key:S.stay?S.key:undefined})}
 /* Puts the lists into the stored ledger. Returns whether anything was different. */
-function collect(){tick();totals();if(Object.getOwnPropertyNames(A).length)SNAP[NOWYM]={net:c2r(NET),cum:c2r(cum(NOWYM)),us:RATE?c2r(OVERSEAS/RATE):0,rate:RATE};
+function collect(){tick();totals();if(Object.getOwnPropertyNames(A).length)SNAP[NOWYM]={net:c2r(NET),cum:c2r(cum(NOWYM)),us:RATE?c2r(OVERSEAS/RATE):0,rate:RATE,by:worthNow()};
  const changed=Core.update(S.doc,pack(),S.dev,Date.now());if(changed)S.version++;return changed}
 /* Runs after every action. Saves go one at a time, in order. */
 function commit(){return S.saving=S.saving.then(async()=>{if(!S.open||FULL||!(collect()||S.unsaved))return;S.unsaved=true;await persist();S.unsaved=false;$('#warn').hidden=true;syncSoon()}).catch(e=>{console.error(e);warn('Your last change couldn’t be saved on this device. Free some space, then make another change to try again.')})}

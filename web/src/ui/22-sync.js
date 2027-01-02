@@ -24,7 +24,8 @@ async function syncNow(tap){
   const r=await Core.sync({token:S.token.token,header:S.header,key:S.key,doc:S.doc,version:S.version,device:S.dev,seen:S.seen});
   if(S.dev!==mine||!S.open)return; // another ledger was opened meanwhile
   if(r.other){JOIN=r.other;askOther()}
-  else{sheetId=r.sheet;calMarks=r.calendars;calFolder=r.folder;if(r.doc&&busy())later2=r;else await bringIn(r);
+  else{sheetId=r.sheet;calMarks=r.calendars;calFolder=r.folder;/* This includes anything that was still waiting, because what has been seen only moves on once it is brought in. */
+   if(r.doc&&busy())later2=r;else{later2=null;await bringIn(r)}
    if(!later2&&sheetId)await sheetSync();if(!later2)await calSync();S.last=Date.now();await keepMeta();if(tap&&!CHANGES.length)toast('Synced')}
  }catch(e){if(e instanceof Core.SignInNeeded){S.token=null;sessionStorage.removeItem('ll-token');if(tap)toast('Sign in to Google again')}else{if(!(e instanceof TypeError))console.error(e);syncErr=sayError(e);if(tap)toast(syncErr)}}
  finally{syncing=false;if(again){again=false;syncSoon()}drawSync();if(page==='drive'&&!$('#dlg').open)go('drive')}}
@@ -51,9 +52,13 @@ function sheetTabs(){
 async function makeSheet(){
  const tabs=sheetTabs(),id=await Core.createSheet(S.token.token,(await Core.listFiles(S.token.token)).find(f=>f.appProperties?.kind==='folder').id,'LedgerLab',[...tabs,{title:'Prices',hidden:true,rows:[]}]);
  await Core.writeSheet(S.token.token,id,tabs);sheetId=id;sheetSent=JSON.stringify(tabs)}
-/* Look for edits first, and never write over one that hasn't been decided yet. */
+/* Look for edits first, and never write over one that hasn't been decided yet.
+   Entries this device has never heard of mean another one wrote the Sheet later, so wait and sync again.
+   If they are still unknown then, they are from a ledger that was replaced by a backup. */
+let sheetAhead=false;
 async function sheetSync(){
  const t=S.token.token,[rows,ids]=await Core.readSheet(t,sheetId,['Ledger','_ids']),known=ids.map(r=>String(r[0]||'')).filter(Boolean);
+ if(!sheetAhead&&known.some(id=>!S.doc.recs['entry/'+id])){sheetAhead=again=true;return}sheetAhead=false;
  if(known.length||rows.length>1){findChanges(Core.findEdits(rows,known));if(CHANGES.length)return}
  const tabs=sheetTabs(),now=JSON.stringify(tabs);if(now===sheetSent&&known.length===T.slice(-19000).length)return;await Core.writeSheet(t,sheetId,tabs);sheetSent=now}
 function findChanges(e){

@@ -22,7 +22,7 @@ export interface Doc {
 }
 
 /** Fields that are running totals, by the kind of record (the part of the key before "/"). */
-export const TOTALS: Record<string, readonly string[]> = { account: ['b'], loan: ['left', 'paid', 'adv', 'intPaid'] };
+export const TOTALS: Record<string, readonly string[]> = { account: ['b'], loan: ['left', 'paid', 'adv', 'intPaid'], goal: ['set'] };
 
 const ALIVE = '_';
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
