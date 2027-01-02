@@ -30,12 +30,15 @@ export function fakeGoogle() {
     if (path.startsWith('calendar')) {
       if (!g.calendarOn) return json({ error: { message: 'Google Calendar API has not been used in project 1 before or it is disabled.' } }, 403);
       const [, cid, eid] = /^calendar\/calendars\/?([^/]*)(?:\/events\/?(.*))?$/.exec(path), list = calendars.get(cid);
-      if (!cid) { const made = 'cal' + ++n; calendars.set(made, new Map()); return json({ id: made }); }
+      if (!cid) { const made = 'cal' + ++n; calendars.set(made, new Map()); g.removed = new Set(); return json({ id: made }); }
       if (!list) return json({ error: { message: 'Not Found' } }, 404);
       if (req.method === 'GET') return json({ items: [...list.values()] });
       g.calendarWrites = (g.calendarWrites ?? 0) + 1;
-      if (req.method === 'DELETE') { eid ? list.delete(eid) : calendars.delete(cid); return res.writeHead(204).end(); }
-      const key = eid || 'event' + ++n;
+      if (req.method === 'DELETE') { eid ? (list.delete(eid), g.removed.add(cid + eid)) : calendars.delete(cid); return res.writeHead(204).end(); }
+      const key = eid || read().id || 'event' + ++n;
+      if (!/^[a-v0-9]{5,1024}$/.test(key)) return json({ error: { message: 'Invalid resource id value.' } }, 400);
+      // The real one remembers the ids of removed events too.
+      if (!eid && (list.has(key) || g.removed.has(cid + key))) return json({ error: { message: 'The requested identifier already exists.' } }, 409);
       list.set(key, { ...read(), id: key });
       return json(list.get(key));
     }
@@ -47,6 +50,7 @@ export function fakeGoogle() {
     }
     if (path.startsWith('drive')) {
       if (req.method === 'POST') return json(put('file' + ++n, read()));
+      if (req.method === 'DELETE') return files.delete(id) ? res.writeHead(204).end() : json({ error: { message: 'File not found.' } }, 404);
       if (req.method === 'PATCH') return json(put(id, read()));
       if (id) return res.writeHead(200).end(files.get(id).data);
       return json({ files: [...files.keys()].map(meta).filter((f) => f.appProperties.app === 'ledgerlab') });

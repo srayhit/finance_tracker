@@ -1,5 +1,5 @@
 import { emptyDoc, isDoc, merge, type Doc } from './crdt.ts';
-import { createFile, createFolder, listFiles, readFile, replaceFile, type DriveFile } from './google.ts';
+import { calendarMarks, createFile, createFolder, listFiles, readFile, replaceFile, type CalendarMark, type DriveFile } from './google.ts';
 import { isHeader, seal, unseal, type Header } from './vault.ts';
 
 const json = (x: unknown) => new TextEncoder().encode(JSON.stringify(x));
@@ -38,7 +38,7 @@ export interface SyncInput {
 }
 export type SyncResult =
   | { other: Header }
-  | { header: Header; doc: Doc | null; seen: Seen; folder: string; sheet: string | null };
+  | { header: Header; doc: Doc | null; seen: Seen; folder: string; sheet: string | null; calendars: CalendarMark[] };
 
 /**
  * Every device writes only its own file and reads everyone else's, so no upload can
@@ -72,7 +72,7 @@ export async function sync({ token, header, key, doc, version, device, seen }: S
     else await createFile(token, folder, `LedgerLab data ${device}`, { kind: 'data', device }, data);
     next.sent = version;
   }
-  return { header: current, doc: any ? incoming : null, seen: next, folder, sheet: kind(files, 'sheet')[0]?.id ?? null };
+  return { header: current, doc: any ? incoming : null, seen: next, folder, sheet: kind(files, 'sheet')[0]?.id ?? null, calendars: calendarMarks(files) };
 }
 
 /** Join a ledger that another device started. */

@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const parts = ['flows', 'people', 'shares', 'final', 'forms', 'diary', 'budget', 'names', 'rename', 'screens'];
-const jobs = [['life'], ['sync'], ['cards'], ...parts.map((p) => ['design', p])];
+const jobs = [['life'], ['sync'], ['cards'], ['reminders'], ...parts.map((p) => ['design', p])];
 let failed = 0;
 const run = ([file, ...args]) =>
   new Promise((done) => {

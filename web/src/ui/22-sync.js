@@ -24,13 +24,13 @@ async function syncNow(tap){
   const r=await Core.sync({token:S.token.token,header:S.header,key:S.key,doc:S.doc,version:S.version,device:S.dev,seen:S.seen});
   if(S.dev!==mine||!S.open)return; // another ledger was opened meanwhile
   if(r.other){JOIN=r.other;askOther()}
-  else{sheetId=r.sheet;if(r.doc&&busy())later2=r;else await bringIn(r);
+  else{sheetId=r.sheet;calMarks=r.calendars;calFolder=r.folder;if(r.doc&&busy())later2=r;else await bringIn(r);
    if(!later2&&sheetId)await sheetSync();if(!later2)await calSync();S.last=Date.now();await keepMeta();if(tap&&!CHANGES.length)toast('Synced')}
  }catch(e){if(e instanceof Core.SignInNeeded){S.token=null;sessionStorage.removeItem('ll-token');if(tap)toast('Sign in to Google again')}else{if(!(e instanceof TypeError))console.error(e);syncErr=sayError(e);if(tap)toast(syncErr)}}
  finally{syncing=false;if(again){again=false;syncSoon()}drawSync();if(page==='drive'&&!$('#dlg').open)go('drive')}}
 /* Another device's changes. Yours are put in first, in the same step, so neither can be lost. */
 async function bringIn(r){
- S.header=r.header;if(r.doc){collect();const v=VIEW,y=scrollY;if(Core.merge(S.doc,r.doc)){unpack(Core.view(S.doc));VIEW=PEOPLE.length>1&&(v==='hh'||PEOPLE.some(p=>p.id===v))?v:'all';if(!PEOPLE.some(p=>p.id===ME))ME=PEOPLE[0]?.id||'';go(page);scrollTo(0,y)}}
+ S.header=r.header;if(r.doc){collect();const v=VIEW,y=scrollY;if(Core.merge(S.doc,r.doc)){const cal=CALID;unpack(Core.view(S.doc));if(cal&&CALID&&cal!==CALID)calOld.add(cal);VIEW=PEOPLE.length>1&&(v==='hh'||PEOPLE.some(p=>p.id===v))?v:'all';if(!PEOPLE.some(p=>p.id===ME))ME=PEOPLE[0]?.id||'';go(page);scrollTo(0,y)}}
  S.seen=r.seen;await persist()}
 setInterval(()=>{if(!S.open)return;if(later2&&!busy()&&!syncing){const r=later2;later2=null;bringIn(r).then(()=>sheetId&&syncNow()).catch(e=>console.error(e))}else if(!document.hidden&&haveToken()&&!later2&&Date.now()-S.last>6e4&&!syncErr)syncNow();else if(!document.hidden&&syncErr&&haveToken()&&Date.now()-S.last>3e5){syncErr='';syncNow()}drawSync()},5e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.open&&haveToken())syncNow()});

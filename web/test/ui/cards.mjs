@@ -54,7 +54,9 @@ await js('calTurn(true)'); check('turned on', await s.has('#main', 'On ✓', 'th
 const events = () => [...([...google.calendars.values()][0]?.values() ?? [])], ev = (n) => events().find((x) => x.summary.includes(n));
 const net = ev('Netflix'); check('reminder a day before and on the day', net?.start.dateTime === '2027-03-31T09:00:00' && JSON.stringify(net.reminders) === '{"useDefault":false,"overrides":[{"method":"popup","minutes":0},{"method":"popup","minutes":1440}]}', JSON.stringify(net));
 check('the 31st becomes the last day', net?.recurrence[0] === 'RRULE:FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=28,29,30,31;BYSETPOS=-1', net?.recurrence[0]); check('cards too, money coming in not', !!ev('Regal card') && !ev('Salary') && ev('Regal card').recurrence[0].includes('BYMONTHDAY=5'), events().map((x) => x.summary).join());
-check('no amounts are sent', !/649|250|900|₹/.test(JSON.stringify(events())));
+// Random ids may hold any digits, so they are taken out first.
+const sent = events().map((x) => { const key = x.extendedProperties.private.key; return JSON.stringify({ ...x, id: '' }).replaceAll(key, ''); }).join();
+check('no amounts are sent', sent.includes('Netflix') && !/649|250|900|₹/.test(sent), sent);
 let writes = google.calendarWrites; await js('syncNow(true)'); await until('!syncing'); check('nothing is rewritten for no reason', google.calendarWrites === writes);
 await js(`openPay(todo().find(t=>t.n.includes('Netflix')).key);document.querySelector('#py').requestSubmit()`); await s.saved(); await js('syncNow(true)'); await until('!syncing'); check('paying moves it on', ev('Netflix').start.dateTime.startsWith('2027-04-30'), ev('Netflix').start.dateTime); const count = events().length;
 await js(`REG.splice(REG.findIndex(r=>r.n==='Netflix'),1);recalc();commit()`); await s.saved(); await js('syncNow(true)'); await until('!syncing'); check('stopping removes it', !ev('Netflix') && events().length === count - 1);
@@ -62,5 +64,5 @@ await on('2027-03-08'); check('still on after reopening', (await js('!!CALID')) 
 google.calendarOn = false; await s.entry('10 tea savings account'); await js('calSent="";syncNow(true)'); await until('!syncing'); check('calendar trouble doesn’t stop the ledger', (await js('syncErr')) === '' && (await js('S.seen.sent===S.version')) && (await js('calErr')).includes('Enable')); google.calendarOn = true;
 await js('calTurn(false)'); check('turning off deletes its calendar', google.calendars.size === 0 && (await js('CALID')) === '' && (await s.has('#main', 'Turn on reminders')));
 await js('calTurn(true)'); google.calendars.clear(); await js('calSent="";syncNow(true)'); await until('!syncing'); check('noticed if deleted in Google', (await js('CALID')) === '' && (await js('calErr')).includes('deleted in Google'), await js('calErr'));
-p.errors.splice(0, p.errors.length, ...p.errors.filter((e) => !/status of (403|404)/.test(e)));
+p.errors.splice(0, p.errors.length, ...p.errors.filter((e) => !/status of (403|404|409)/.test(e)));
 await p.finish('cards');

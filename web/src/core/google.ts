@@ -106,6 +106,10 @@ export const replaceFile = async (token: string, id: string, data: Uint8Array<Ar
 export const readFile = async (token: string, id: string): Promise<Uint8Array<ArrayBuffer>> =>
   new Uint8Array(await (await call(token, `${api.drive}/files/${id}?alt=media`)).arrayBuffer());
 
+export const deleteFile = async (token: string, id: string): Promise<void> => {
+  await call(token, `${api.drive}/files/${id}`, { method: 'DELETE' });
+};
+
 /* --- Sheets --- */
 export type Cell = string | number;
 export interface Tab {
@@ -173,6 +177,28 @@ export interface Reminder {
   /** How it repeats, as a calendar rule. */
   rule?: string;
 }
+/**
+ * A small file in Drive that says which calendar holds the reminders. Google doesn't let the app
+ * look for calendars, so this is how one device finds the calendar another device made.
+ * If two devices make one at the same moment, both agree that the oldest file wins.
+ */
+export interface CalendarMark {
+  file: string;
+  calendar: string;
+}
+export const calendarMarks = (files: readonly DriveFile[]): CalendarMark[] =>
+  files
+    .filter((f) => f.appProperties?.kind === 'calendar' && f.appProperties.cal)
+    .sort((a, b) => a.createdTime.localeCompare(b.createdTime) || a.id.localeCompare(b.id))
+    .map((f) => ({ file: f.id, calendar: f.appProperties!.cal! }));
+export const markCalendar = async (token: string, folder: string, calendar: string): Promise<CalendarMark> => ({
+  file: (await createFile(token, folder, 'LedgerLab reminders', { kind: 'calendar', cal: calendar }, new TextEncoder().encode('{}'))).id,
+  calendar,
+});
+/** The same reminder gets the same id on every device, so Google itself refuses a second copy. */
+const eventId = async (w: Reminder): Promise<string> =>
+  [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify([w.key, w.title, w.date, w.rule ?? '']))))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
 interface CalendarEvent {
   id: string;
   extendedProperties?: { private?: Record<string, string> };
@@ -198,6 +224,7 @@ export async function syncCalendar(token: string, id: string, want: readonly Rem
   const left = new Map(want.map((w) => [w.key, w]));
   let changes = 0;
   const body = (w: Reminder) => ({
+    status: 'confirmed',
     summary: w.title,
     description: 'From LedgerLab. Mark it paid there.',
     start: { dateTime: `${w.date}T09:00:00`, timeZone },
@@ -220,7 +247,14 @@ export async function syncCalendar(token: string, id: string, want: readonly Rem
     changes++;
   }
   for (const w of left.values()) {
-    await call(token, base, asJson('POST', body(w)));
+    const own = await eventId(w);
+    try {
+      await call(token, base, asJson('POST', { ...body(w), id: own }));
+    } catch (e) {
+      if (!(e instanceof GoogleError && e.status === 409)) throw e;
+      // Another device has just added it, or it was here before and was removed.
+      await call(token, `${base}/${own}`, asJson('PUT', body(w)));
+    }
     changes++;
   }
   return changes;

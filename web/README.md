@@ -52,7 +52,7 @@ Google Calendar can remind you at 9 in the morning, the day before a payment is 
 2. In LedgerLab, open **Sync**, select **Turn on reminders**, and allow the calendar access.
 3. On your phone, use the Google Calendar app with the same Google account, with its notifications on.
 
-LedgerLab makes its own calendar, called LedgerLab, and can't see your others. Reminders follow your Schedule each time you sync.
+LedgerLab makes its own calendar, called LedgerLab, and can't see your others. You only need to turn reminders on once, on any device. Your other devices use the same calendar after they sync. Reminders follow your Schedule each time you sync.
 
 ### Updating
 

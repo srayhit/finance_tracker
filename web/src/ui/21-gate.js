@@ -29,7 +29,7 @@ async function openLedger(ask){
  G.app();lastActive=Date.now();freshRate();if(haveToken())syncNow();navigator.storage?.persist?.()}
 /* A ledger from a backup or from Drive gets a new device name, so its running totals never clash. */
 async function takeOver(header,key,doc,seen){
- S.open=false;clearTimeout(commitAt);await S.saving;Object.assign(S,{header,doc,seen:seen||Core.freshSeen(),version:1,dev:uid(''),me:'',stay:false,last:0});calSent='';calErr='';S.key=key;if(seen)S.seen.sent=-1;await persist()}
+ S.open=false;clearTimeout(commitAt);await S.saving;Object.assign(S,{header,doc,seen:seen||Core.freshSeen(),version:1,dev:uid(''),me:'',stay:false,last:0});calSent='';calErr='';calOld.clear();S.key=key;if(seen)S.seen.sent=-1;await persist()}
 
 const gateDo={
  async gnew(f){
