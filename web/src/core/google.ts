@@ -126,7 +126,7 @@ export interface Tab {
 const quote = (title: string) => `'${title.replace(/'/g, "''")}'`;
 
 /** Made through Sheets, then moved into the LedgerLab folder and labelled, so every device finds the same one. */
-export async function createSheet(token: string, folder: string, title: string, tabs: readonly Tab[]): Promise<string> {
+export async function createSheet(token: string, folder: string, title: string, tabs: readonly Tab[], kind = 'sheet'): Promise<string> {
   const sheets = tabs.map((t, i) => ({
     properties: { sheetId: i, title: t.title, hidden: !!t.hidden, gridProperties: { rowCount: t.size ?? 1000, columnCount: 12, frozenRowCount: t.hidden ? 0 : 1 } },
   }));
@@ -140,7 +140,7 @@ export async function createSheet(token: string, folder: string, title: string, 
     ...(t.hideFrom === undefined ? [] : [{ updateDimensionProperties: { range: { sheetId, dimension: 'COLUMNS', startIndex: t.hideFrom, endIndex: 12 }, properties: { hiddenByUser: true }, fields: 'hiddenByUser' } }]),
   ]);
   if (requests.length) await call(token, `${api.sheets}/${id}:batchUpdate`, asJson('POST', { requests }));
-  await call(token, `${api.drive}/files/${id}?addParents=${folder}&fields=id`, asJson('PATCH', { appProperties: { app: 'ledgerlab', kind: 'sheet' } }));
+  await call(token, `${api.drive}/files/${id}?addParents=${folder}&fields=id`, asJson('PATCH', { appProperties: { app: 'ledgerlab', kind } }));
   return id;
 }
 /** RAW means text stays text: a description that starts with "=" can't become a formula. */
@@ -153,16 +153,16 @@ export async function readSheet(token: string, id: string, titles: readonly stri
   const r = (await (await call(token, `${api.sheets}/${id}/values:batchGet?${query}`)).json()) as { valueRanges: { values?: Cell[][] }[] };
   return titles.map((_, i) => r.valueRanges[i]?.values ?? []);
 }
-/** Google's own price formula, worked out inside the person's own Sheet. 'waiting': it hasn't finished. null: it has no price. */
+/** Google's own price formula, worked out inside a Sheet that holds tickers and prices and nothing else. 'waiting': it hasn't finished. null: it has no price. */
 export async function askPrices(token: string, id: string, tickers: readonly string[], wait: () => Promise<void>): Promise<(number | 'waiting' | null)[]> {
   const range = `${quote('Prices')}!A1`;
   const safe = tickers.map((t) => t.replace(/[^\w:.&-]/g, ''));
   await call(token, `${api.sheets}/${id}/values/${encodeURIComponent(quote('Prices'))}:clear`, asJson('POST', {}));
-  await call(token, `${api.sheets}/${id}/values/${encodeURIComponent(range)}?valueInputOption=USER_ENTERED`, asJson('PUT', { values: safe.map((t) => [t, `=GOOGLEFINANCE("${t}","price")`]) }));
+  await call(token, `${api.sheets}/${id}/values/${encodeURIComponent(range)}?valueInputOption=USER_ENTERED`, asJson('PUT', { values: [['Ticker', 'Price'], ...safe.map((t) => [t, `=GOOGLEFINANCE("${t}","price")`])] }));
   let rows: Cell[][] = [];
   for (let i = 0; i < 4; i++) {
     await wait();
-    rows = (await readSheet(token, id, ['Prices']))[0] ?? [];
+    rows = ((await readSheet(token, id, ['Prices']))[0] ?? []).slice(1);
     if (safe.every((_, j) => typeof rows[j]?.[1] === 'number' || String(rows[j]?.[1] ?? '').startsWith('#'))) break;
   }
   return safe.map((_, j) => {

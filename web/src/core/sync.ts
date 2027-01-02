@@ -3,7 +3,8 @@ import { calendarMarks, createFile, createFolder, listFiles, readFile, replaceFi
 import { isHeader, seal, unseal, type Header } from './vault.ts';
 
 const json = (x: unknown) => new TextEncoder().encode(JSON.stringify(x));
-const kind = (files: readonly DriveFile[], k: string) =>
+/** Files of one kind, oldest first, so every device picks the same one. */
+export const kind = (files: readonly DriveFile[], k: string) =>
   files.filter((f) => f.appProperties?.kind === k).sort((a, b) => a.createdTime.localeCompare(b.createdTime) || a.id.localeCompare(b.id));
 
 /** The ledger already in this Drive, if there is one. */

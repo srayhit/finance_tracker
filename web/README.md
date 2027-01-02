@@ -5,6 +5,7 @@ A private money tracker for a household. It runs in the browser, installs on a p
 - The ledger is encrypted on the device (AES-256-GCM) before it is stored or synced.
 - Sync uses your own Google Drive, with permission only for files LedgerLab made.
 - The optional Google Sheet is a readable copy. It is **not** encrypted.
+- Refreshing share and ETF prices makes a second, small Sheet called **LedgerLab prices**. It is not encrypted either, but holds only tickers and prices.
 
 ## Set it up
 
@@ -77,7 +78,7 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 
 | To | What |
 |---|---|
-| Your Google Drive | Encrypted files, and the readable Sheet if you make one |
+| Your Google Drive | Encrypted files, the readable Sheet if you make one, and a small Sheet with the tickers you hold if you refresh share prices |
 | Your Google Calendar | Only if you turn on reminders: names and due dates, not encrypted. Never amounts |
 | Gemini | Only what you paste there yourself: the names of your cards. Never amounts |
 | `api.frankfurter.dev` | A request for the whole US dollar rate table. Nothing about you |

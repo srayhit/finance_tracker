@@ -32,17 +32,29 @@ await search(); await js(`CATALOG.splice(CATALOG.findIndex(x=>x.code==='77'),1);
 await js(`H.push(...[['infy','INFY','NSE','INR'],['voo','VOO','US','USD'],['odd','NOSUCH','NSE','INR']].map(([id,sym,ex,c])=>({id,o:ME,n:sym,sym,ex,t:'Stock',c,u:'units',px:10,at:'1 Dec',tr:[{d:'2026-12-01',k:'buy',q:1,p:10,fee:0,ac:null}]})),{id:'nocode',o:ME,n:'Old fund',sym:'',ex:'',t:'Mutual fund',c:'INR',u:'units',px:10,at:'1 Dec',tr:[{d:'2026-12-01',k:'buy',q:1,p:10,fee:0,ac:null}]});RATE=90;recalc();commit()`); await s.saved();
 await refresh(); check('without Google it says what to set up', await has('#dlg', '1 of 5 prices updated', 'Set up Google Drive on the Sync page', 'no code to look up'), await text('#dlg'));
 await js(`document.querySelector('#dlg').close();S.client='123-abc.apps.googleusercontent.com';syncNow(true)`); await until('!syncing&&S.last', 'the first sync');
-await refresh(); check('without a Sheet it says to create one', await has('#dlg', 'Create one on the Sync page'), await text('#dlg'));
-await js(`document.querySelector('#dlg').close();makeSheet()`); await until('sheetId');
-await refresh(); check('a share updates from the Sheet', (await px('infy')) === 1700.5 && (await px('fund')) === 101.25, await text('#dlg'));
+await refresh(); const made = () => [...google.files.entries()].filter(([, f]) => f.appProperties.kind === 'prices'), book = () => google.sheets.get(made()[0][0]);
+check('the first refresh makes its own Sheet', made().length === 1 && made()[0][1].name === 'LedgerLab prices'); check('a share updates from it', (await px('infy')) === 1700.5 && (await px('fund')) === 101.25, await text('#dlg'));
 check('the rest say why', await has('#dlg', '2 of 5 prices updated', 'VOO', 'still working it out', 'NOSUCH', 'no price for this ticker') && !(await has('#dlg', 'INFY')), await text('#dlg')); await shot('px-why');
+check('the Sheet holds only tickers and prices', JSON.stringify(book()) === JSON.stringify({ Prices: { size: 1000, rows: [['Ticker', 'Price'], ['NSE:INFY', 1700.5], ['VOO', 'Loading...'], ['NSE:NOSUCH', '#N/A']] } }), JSON.stringify(book()));
+check('the ledger Sheet is still not made', await js('!sheetId') && google.sheets.size === 1);
+await refresh(); check('the same one is used again', made().length === 1);
 
 // an hour later, in a newly opened app: signed out, and the Sheet not looked for yet
 await js(`H.find(h=>h.id==='infy').px=10;sessionStorage.removeItem('ll-token');commit()`); await s.saved(); await p.load(); await s.unlock(); await near();
-check('signed out, Sheet not known yet', await js('!haveToken()&&!sheetId')); const before = google.signins;
-await refresh(); check('refresh signs in and still finds the Sheet', (await px('infy')) === 1700.5 && google.signins === before + 1, `${await px('infy')} ${await text('#dlg')}`);
+check('signed out', await js('!haveToken()&&!sheetId')); const before = google.signins;
+await refresh(); check('still one Sheet', made().length === 1); check('refresh signs in and still finds the Sheet', (await px('infy')) === 1700.5 && google.signins === before + 1, `${await px('infy')} ${await text('#dlg')}`);
+
+// both Sheets, and either one deleted in Drive
+await js(`document.querySelector('#dlg').close();syncNow(true)`); await until('!syncing'); await js('makeSheet()'); await until('sheetId'); await refresh();
+check('the ledger Sheet stays separate', google.sheets.size === 2 && ![...google.sheets.values()].some((x) => x.Prices && x.Ledger) && (await px('infy')) === 1700.5);
+const ledger = [...google.files.entries()].find(([, f]) => f.appProperties.kind === 'sheet')[0]; google.files.delete(ledger); google.sheets.delete(ledger);
+const entries = await js('T.length'); await js(`document.querySelector('#dlg').close();syncNow(true)`); await until('!syncing'); check('deleting the ledger Sheet loses nothing', (await js('!sheetId&&!syncErr&&!CHANGES.length')) && (await js('T.length')) === entries, await js('syncErr'));
+book()['Sheet1'] = book().Prices; delete book().Prices; await refresh(); check('a changed prices Sheet is explained', await has('#dlg', 'was changed. Delete it in Google Drive'), await text('#dlg'));
+{ const [id] = made()[0]; google.files.delete(id); google.sheets.delete(id); } await js(`H.find(h=>h.id==='infy').px=10`); await refresh(); check('a deleted prices Sheet is made again', made().length === 1 && (await px('infy')) === 1700.5, await text('#dlg'));
+await js(`document.querySelector('#dlg').close();go('drive');document.querySelector('[data-mksheet]').scrollIntoView({block:'center'})`); await p.sleep(200); await shot('px-sync');
+
 await js(`H.find(h=>h.id==='infy').px=10;H.find(h=>h.id==='fund').px=10;S.token=null`); google.deny = true; await refresh();
 check('refusing to sign in still updates funds', (await px('fund')) === 101.25 && (await px('infy')) === 10 && await has('#dlg', 'INFY', 'wasn’t allowed'), await text('#dlg'));
 
-p.errors.splice(0, p.errors.length, ...p.errors.filter((e) => !/Failed to load resource|WrongKey|wasn’t allowed/.test(e)));
+p.errors.splice(0, p.errors.length, ...p.errors.filter((e) => !/Failed to load resource|WrongKey|parse range|was changed|wasn’t allowed/.test(e)));
 await p.finish('prices');

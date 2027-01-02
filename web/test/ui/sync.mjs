@@ -39,7 +39,7 @@ await near(b); google.fail = 500; await sync(b); check('Google trouble is shown'
 // the Sheet
 await a.js(`go('drive')`); check('offers a Sheet', await A.has('#main', 'Create my Sheet')); await A.tap('[data-mksheet]'); await a.until('sheetId', 'the Sheet'); await a.sleep(200); await a.shot('y-sheet');
 const sheet = () => [...google.sheets.values()][0], rows = () => sheet().Ledger.rows, row = (x) => rows().find((r) => r.some((c) => String(c).toLowerCase().includes(x)));
-check('Sheet is filled', Object.keys(sheet()).join() === 'Ledger,Summary,Accounts,Holdings,_ids,Prices' && rows().length === 6 && sheet().Accounts.rows.some((r) => r[3] === 10000), JSON.stringify(rows()));
+check('Sheet is filled', Object.keys(sheet()).join() === 'Ledger,Summary,Accounts,Holdings,_ids' && rows().length === 6 && sheet().Accounts.rows.some((r) => r[3] === 10000), JSON.stringify(rows()));
 check('Sheet has no stray values', !/null|NaN|undefined/.test(JSON.stringify(sheet())));
 await sync(b); check('other device finds it', !!(await b.js('sheetId'))); await A.entry('15 tea savings account'); await sync(a); check('Sheet follows new entries', rows().length === 7);
 // another device's changes arrive while typing; syncing straight afterwards must still fill the Sheet
