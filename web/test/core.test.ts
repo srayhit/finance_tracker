@@ -113,6 +113,23 @@ describe('encryption', () => {
     expect(await C.unseal(await C.openVault(next, 'second passphrase'), header.id, sealed)).toEqual([1]);
     expect(next.at).toBeGreaterThan(header.at);
   });
+  it('opens with the secret from a passkey, and only that one', async () => {
+    const { header, recovery, key } = await C.createVault('a long passphrase');
+    const sealed = await C.seal(key, header.id, [1]);
+    const random = () => crypto.getRandomValues(new Uint8Array(32));
+    const secret = random().buffer;
+    const lock = await C.lockWithPasskey(await C.openVault(header, 'a long passphrase', true), header.id, secret, random());
+    const opened = await C.openWithPasskey(header, lock, secret);
+    expect(await C.unseal(opened, header.id, sealed)).toEqual([1]);
+    await expect(crypto.subtle.exportKey('raw', opened)).rejects.toThrow();
+    await expect(C.openWithPasskey(header, lock, random().buffer)).rejects.toBeInstanceOf(C.WrongKey);
+    await expect(C.openWithPasskey(header, lock, new ArrayBuffer(0))).rejects.toBeInstanceOf(C.WrongKey);
+    await expect(C.openWithPasskey({ ...header, id: 'another-ledger' }, lock, secret)).rejects.toBeInstanceOf(C.WrongKey);
+    /* A key that can't be copied out, as the open app holds, can't be used to set this up. */
+    await expect(C.lockWithPasskey(key, header.id, secret, random())).rejects.toThrow();
+    const next = await C.changePassphrase(header, { recovery }, 'second passphrase');
+    expect(await C.unseal(await C.openWithPasskey(next, lock, secret), header.id, sealed)).toEqual([1]);
+  });
   it('makes backups it can read, and refuses weakened or unrelated files', async () => {
     const { header, key } = await C.createVault('a long passphrase');
     const text = C.packBackup(header, await C.seal(key, header.id, C.emptyDoc()));

@@ -68,6 +68,7 @@ Upload the new `web/dist` to the same Cloudflare project (**Create new deploymen
 - After an update, open and update LedgerLab on every device before adding goals. An older version can't show them.
 - Give a card its statement day (**Accounts > Set statement day**) to see what's due now apart from what you've bought since.
 - There is no way to reset a passphrase without the recovery key.
+- You can unlock with a fingerprint, face or device PIN: **Settings > Security**, once on each device. It uses a passkey that works only on your LedgerLab address. Your passphrase and recovery key keep working, and a new device still needs the passphrase.
 - Keep an encrypted backup (**Settings > Download backup**), and keep it somewhere other than your phone.
 - Keep the same web address. The browser ties the ledger on a device to it, so moving means syncing or restoring a backup.
 - If the same entry is corrected on two devices while both are offline, the later text wins but both changes to the balance apply. **Update balance** puts it right.

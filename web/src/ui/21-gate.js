@@ -12,7 +12,8 @@ const G={
  welcome(){gate(`<div class="card"><h1>Your money, kept private</h1><p class="sub" style="margin:6px 0 18px">Everything is encrypted on this device before it’s stored or synced. No sign-up, no ads, no cost.</p><button class="btn pri wide" data-g="create">Start a new ledger</button><button class="btn wide" data-g="join">Connect to my ledger in Google Drive</button><button class="btn wide" data-g="restore">Restore a backup</button></div>`)},
  create(){gateForm('gnew','Start a new ledger','Use first names or nicknames only.',`<label class="field">Your name<input name="me" maxlength="20" autocomplete="off" required></label><label class="field">Someone else in your household (optional)<input name="other" maxlength="20" autocomplete="off"></label>${pass('Choose a passphrase','p1','autocomplete="new-password"')}${pass('Type it again','p2','autocomplete="new-password"')}<p class="sub" style="margin-top:10px">${PASSTIP} Nobody can reset it for you, so you’ll get a recovery key next.</p>`,'Create my ledger',BACKTO)},
  recovery(key,next){gate(`<div class="card"><h1>Save your recovery key</h1><p style="margin:8px 0 14px">If you forget your passphrase, this is the only way back in. Keep it somewhere safe that isn’t this device.</p><p class="reckey mono" id="rk">${key}</p><div class="pills" style="margin:12px 0"><button class="btn small" data-rkcopy>Copy</button><button class="btn small" data-rkfile>Download</button></div><label class="check"><input type="checkbox" id="rkok"> <span>I’ve saved it</span></label><button class="btn pri wide" id="rkgo" disabled>Continue</button></div>`);G.after=next},
- unlock(){gateForm('gopen','Welcome back','Enter your passphrase to open your ledger.',pass('Passphrase','p')+`<label class="check"><input type="checkbox" name="stay" ${S.stay?'checked':''}> <span>Stay unlocked on this device. Only if nobody else can open it.</span></label>`,'Unlock','<button type="button" class="btn wide" data-g="forgot">I forgot my passphrase</button>')},
+ unlock(auto){if(!S.pk)return G.bypass();gate(`<div class="card"><h1>Welcome back</h1><p class="sub" style="margin:6px 0 16px">Open your ledger with your ${PKNAME}.</p><p class="err" id="ge" role="alert" hidden></p><button class="btn pri wide" data-pkopen>Unlock</button><button class="btn wide" data-g="bypass">Use my passphrase instead</button></div>`);$('[data-pkopen]').focus();if(auto===true)pkOpen(true)},
+ bypass(){pkStop?.abort();gateForm('gopen','Welcome back','Enter your passphrase to open your ledger.',pass('Passphrase','p')+`<label class="check"><input type="checkbox" name="stay" ${S.stay?'checked':''}> <span>Stay unlocked on this device. Only if nobody else can open it.</span></label>`,'Unlock',(S.pk?`<button type="button" class="btn wide" data-g="unlock">Use ${PKNAME}</button>`:'')+'<button type="button" class="btn wide" data-g="forgot">I forgot my passphrase</button>')},
  forgot(){gateForm('grec','Use your recovery key','Then choose a new passphrase. Your ledger stays as it is.',`<label class="field">Recovery key<input name="r" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>${pass('New passphrase','p1','autocomplete="new-password"')}${pass('Type it again','p2','autocomplete="new-password"')}<p class="sub" style="margin-top:10px">${PASSTIP}</p>`,'Open my ledger','<button type="button" class="btn wide" data-g="back">Back</button>')},
  join(){if(!S.client)return gateForm('gclient','Connect Google Drive','Paste the Google client ID you made when you set up LedgerLab. On your first device it’s on the Sync page, with a link you can open here instead.',`<label class="field">Google client ID<input name="c" autocomplete="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com" required></label>`,'Continue',BACKTO);
   gate(`<div class="card"><h1>Connect Google Drive</h1><p style="margin:8px 0 14px">Sign in with the Google account that holds your ledger. LedgerLab can only see files it made itself.</p><p class="err" id="ge" role="alert" hidden></p><button class="btn pri wide" data-gsign>Sign in with Google</button><button class="btn wide" data-gclear>Use a different client ID</button>${BACKTO}</div>`)},
@@ -29,7 +30,7 @@ async function openLedger(ask){
  G.app();lastActive=Date.now();freshRate();if(haveToken())syncNow();navigator.storage?.persist?.()}
 /* A ledger from a backup or from Drive gets a new device name, so its running totals never clash. */
 async function takeOver(header,key,doc,seen){
- S.open=false;clearTimeout(commitAt);await S.saving;Object.assign(S,{header,doc,seen:seen||Core.freshSeen(),version:1,dev:uid(''),me:'',stay:false,last:0});calSent='';calErr='';calOld.clear();S.key=key;if(seen)S.seen.sent=-1;await persist()}
+ S.open=false;clearTimeout(commitAt);await S.saving;if(S.pk&&S.pk.id!==header.id)await dropPasskey();Object.assign(S,{header,doc,seen:seen||Core.freshSeen(),version:1,dev:uid(''),me:'',stay:false,last:0});calSent='';calErr='';calOld.clear();S.key=key;if(seen)S.seen.sent=-1;await persist()}
 
 const gateDo={
  async gnew(f){
@@ -60,8 +61,9 @@ document.addEventListener('click',e=>{
 
 /* --- locking --- */
 let lastActive=Date.now();['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>lastActive=Date.now(),true));
-/* Starting again is the surest way to clear everything from memory. */
-async function lockNow(){await commit();location.reload()}
+/* Starting again is the surest way to clear everything from memory. ll-quiet: don't ask for a
+   fingerprint straight after locking, when there may be nobody there. */
+async function lockNow(){await commit();sessionStorage.setItem('ll-quiet','1');location.reload()}
 const idleCheck=()=>{if(S.open&&!S.stay&&S.lock&&!document.body.dataset.locked&&Date.now()-lastActive>S.lock*6e4)lockNow()};
 setInterval(idleCheck,15e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)idleCheck()});
 

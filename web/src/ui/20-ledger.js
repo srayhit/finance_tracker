@@ -2,7 +2,7 @@
 /* The screens work on plain lists (A, T, H...). pack() turns them into records to store, and
    unpack() turns records back into lists. Links between things are stored as ids. */
 /* open: the lists on screen match the stored ledger. Until then nothing may be saved from them. */
-const S={open:false,key:null,header:null,doc:null,version:0,seen:null,dev:'',me:'',look:'calm',lock:15,client:'',stay:false,last:0,saving:Promise.resolve()};
+const S={open:false,key:null,pk:null,header:null,doc:null,version:0,seen:null,dev:'',me:'',look:'calm',lock:15,client:'',stay:false,last:0,saving:Promise.resolve()};
 const START={cats:structuredClone(CATS),fixed:[...FIXED],schemes:SCHEMES.length};
 /* The Google calendar that holds the reminders, if they are on. Shared by every device. */
 let CALID='';let SEQ=0;const seq=o=>o.sq??=SEQ=Math.max(SEQ+1,Date.now());

@@ -91,6 +91,36 @@ export const openVault = (header: Header, passphrase: string, extractable = fals
 export const openWithRecovery = (header: Header, recovery: string, extractable = false): Promise<CryptoKey> =>
   unwrap(header, header.recovery, cleanRecoveryKey(recovery), extractable);
 
+/** What one device keeps so that its passkey can open the ledger. It stays on that device. */
+export interface PasskeyLock {
+  id: string;
+  salt: Uint8Array<ArrayBuffer>;
+  iv: Uint8Array<ArrayBuffer>;
+  key: Uint8Array<ArrayBuffer>;
+}
+async function passkeyWrapper(secret: ArrayBuffer, salt: Uint8Array<ArrayBuffer>, id: string) {
+  if (secret.byteLength < 32) throw new WrongKey();
+  const base = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
+  const how = { name: 'HKDF', hash: 'SHA-256', salt, info: utf8('ledgerlab passkey ' + id) };
+  return crypto.subtle.deriveKey(how, base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+}
+/** `full` is the ledger key from openVault(..., true), so turning this on always needs the passphrase. */
+export async function lockWithPasskey(full: CryptoKey, id: string, secret: ArrayBuffer, salt: Uint8Array<ArrayBuffer>): Promise<PasskeyLock> {
+  const iv = bytes(12);
+  const how = { name: 'AES-GCM', iv, additionalData: utf8(id) };
+  const out = await crypto.subtle.wrapKey('raw', full, await passkeyWrapper(secret, salt, id), how);
+  return { id, salt, iv, key: new Uint8Array(out) };
+}
+export async function openWithPasskey(header: Header, lock: PasskeyLock, secret: ArrayBuffer): Promise<CryptoKey> {
+  const by = await passkeyWrapper(secret, lock.salt, header.id);
+  const how = { name: 'AES-GCM', iv: lock.iv, additionalData: utf8(header.id) };
+  try {
+    return await crypto.subtle.unwrapKey('raw', lock.key, by, how, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  } catch {
+    throw new WrongKey();
+  }
+}
+
 /** The data keeps the same key, so nothing has to be encrypted again and other devices keep working. */
 export async function changePassphrase(header: Header, secret: { passphrase: string } | { recovery: string }, next: string, now = Date.now()) {
   const full = 'recovery' in secret ? await openWithRecovery(header, secret.recovery, true) : await openVault(header, secret.passphrase, true);
